@@ -1,16 +1,17 @@
-body {
-   height: stretch;
-   width: 100%;
-   overflow-x: hidden;
-   overflow-y: auto;
-   padding-bottom: 64px;
- }
- 
- .margin-desktop {
-   padding-left: 30%;
-   padding-right: 30%; 
- }
+.page-body {
+  height: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: 64px;
+}
 
- mat-card {
-   margin: 16px;
- }
+.margin-desktop {
+  padding-left: 30%;
+  padding-right: 30%;
+}
+
+mat-card {
+  margin: 16px;
+}

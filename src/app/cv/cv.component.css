@@ -1,4 +1,9 @@
-body {
-   overflow: hidden;
-   height: 97%;
+:host {
+  display: block;
+  height: 100%;
+}
+
+.page-body {
+  overflow: hidden;
+  height: 97%;
 }

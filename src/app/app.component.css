@@ -1,32 +1,77 @@
 nav {
   position: fixed;
-  top: 0%;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
   text-align: right;
-
-  /* Needed for transparent navbar */
-  background-color: rgba(33,33,33,.00);
-
-  /* Keep navbar above everything */
+  background-color: rgba(33, 33, 33, 0);
   overflow: hidden;
   height: 48px;
   box-shadow: none;
   border: 0;
 }
 
-body {
+.page-container {
+  display: block;
   position: fixed;
   top: 48px;
+  bottom: 0;
+  left: 0;
+  right: 0;
   width: 100%;
   overflow-x: hidden;
   overflow-y: auto;
 }
 
-.fab {
+/* Pure CSS Vertical Floating Action Button (replaces Materialize/jQuery) */
+.fixed-action-btn.vertical.fab {
   position: fixed;
   right: 30px;
   bottom: 30px;
-  width: 56dp;
-  height: 56dp;
+  z-index: 997;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+.fixed-action-btn.vertical.fab ul {
+  list-style: none;
+  margin: 0 0 12px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.fixed-action-btn.vertical.fab:hover ul,
+.fixed-action-btn.vertical.fab:focus-within ul {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.btn-floating {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-floating:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
 }
 
 a {

@@ -1,40 +1,108 @@
+import { Injectable, NgZone, inject } from '@angular/core';
+import { Observable } from 'rxjs';
+import { FirebaseApp, getApp, getApps, initializeApp } from 'firebase/app';
+import { Database, getDatabase, onValue, ref } from 'firebase/database';
+
+import { firebaseConfig } from '../environments/firebase.config';
 import { Cards } from './cards';
-import { AngularFireDatabase, AngularFireList } from 'angularfire2/database';
-import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
-import 'rxjs/add/operator/map';
 
-@Injectable()
+const LOCAL_ASSET_IMAGES = new Set<string>([
+  'ARound.jpg',
+  'BPMDetectorBanner.jpg',
+  'Duh-kh.jpg',
+  'ELI5--.jpg',
+  'LexureBanner.jpg',
+  'ducdao.png',
+  'ducdaoio.jpg',
+  'gpu.png',
+  'hair.jpg',
+  'mustangband.jpg',
+  'no.jpg',
+  'vietnamese.jpg'
+]);
+
+const FIREBASE_STORAGE_OBJECT_RE =
+  /^https:\/\/firebasestorage\.googleapis\.com\/v0\/b\/ducdaoio-cb867\.appspot\.com\/o\/([^?]+)/;
+
+@Injectable({
+  providedIn: 'root'
+})
 export class CardsService {
-   constructor(private http: Http, private afdb: AngularFireDatabase) { }
+  private readonly ngZone = inject(NgZone);
+  private db: Database | null = null;
 
-   // Get all cards for a certain page
-   getCards(page: any) {
-      return this.afdb.list(page)
-   }
+  private getDatabaseInstance(): Database {
+    if (!this.db) {
+      const app: FirebaseApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
+      this.db = getDatabase(app);
+    }
+    return this.db;
+  }
 
-   // Sort cards by order attribute in Firebase
-   sortCards(cards: any[]) {
-      cards.sort(function (cardA, cardB) {
-         if (cardA.order > cardB.order)
-            return -1;
-
-         if (cardA.order < cardB.order)
-            return 1;
-      });
-   }
-
-   // Organize cards into two groups, leftCards and rightCards
-   splitCards(allCards: any[], leftCards: any[], rightCards: any[]) {
-      for (let card of allCards) {
-         // Even, is right card
-         if (card.order % 2 == 0) {
-            rightCards.push(card)
-         }
-         // Odd, is left card
-         else {
-            leftCards.push(card)
-         }
+  // Map broken legacy Firebase Storage URLs to bundled local repo assets when available
+  resolveImageSrc(imgSrc?: string): string {
+    if (!imgSrc) {
+      return '';
+    }
+    const match = FIREBASE_STORAGE_OBJECT_RE.exec(imgSrc);
+    if (match) {
+      const filename = decodeURIComponent(match[1]);
+      if (LOCAL_ASSET_IMAGES.has(filename)) {
+        return `assets/images/${filename}`;
       }
-   }
+    }
+    return imgSrc;
+  }
+
+  // Get all cards for a certain page from Firebase Realtime Database
+  getCards(page: string): Observable<Cards[]> {
+    return new Observable<Cards[]>((subscriber) => {
+      const dbRef = ref(this.getDatabaseInstance(), page);
+      const unsubscribe = onValue(
+        dbRef,
+        (snapshot) => {
+          const items: Cards[] = [];
+          snapshot.forEach((child) => {
+            const raw = child.val() as Cards;
+            items.push({
+              ...raw,
+              imgSrc: this.resolveImageSrc(raw.imgSrc)
+            });
+          });
+          this.ngZone.run(() => subscriber.next(items));
+        },
+        (error) => {
+          this.ngZone.run(() => subscriber.error(error));
+        }
+      );
+
+      return () => unsubscribe();
+    });
+  }
+
+  // Sort cards descending by order attribute in Firebase
+  sortCards(cards: Cards[]): void {
+    cards.sort((cardA, cardB) => {
+      const orderA = cardA.order ?? 0;
+      const orderB = cardB.order ?? 0;
+      if (orderA > orderB) {
+        return -1;
+      }
+      if (orderA < orderB) {
+        return 1;
+      }
+      return 0;
+    });
+  }
+
+  // Organize cards into two groups, leftCards (odd order) and rightCards (even order)
+  splitCards(allCards: Cards[], leftCards: Cards[], rightCards: Cards[]): void {
+    for (const card of allCards) {
+      if ((card.order ?? 0) % 2 === 0) {
+        rightCards.push(card);
+      } else {
+        leftCards.push(card);
+      }
+    }
+  }
 }

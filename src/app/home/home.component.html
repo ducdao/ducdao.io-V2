@@ -1,6 +1,4 @@
-<title>Duc Dao - Home</title>
-
-<body *isDesktop>
+<div class="page-body" *isDesktop>
   <div class="column-left">
     <p class="splash-text">Hello!</p>
     <p class="splash-text-sub">The name's Duc.</p>
@@ -11,62 +9,68 @@
     <mat-card class="landing-card-desktop">
       <mat-card-header>
         <div mat-card-avatar class="avatar-image"></div>
-        <mat-card-title>{{ cards?.title }}</mat-card-title>
-        <mat-card-subtitle>{{ cards?.subtitle }}</mat-card-subtitle>
+        <mat-card-title>{{ cards()?.title }}</mat-card-title>
+        <mat-card-subtitle>{{ cards()?.subtitle }}</mat-card-subtitle>
       </mat-card-header>
 
-      <img mat-card-image 
-        [src]="cards?.imgSrc" 
-        [alt]="cards?.imgAlt"
-        [matTooltip]="cards?.tooltip" 
-        matTooltipPosition="left" 
-        matTooltipShowDelay="1000">
+      <img mat-card-image
+        *ngIf="cards()?.imgSrc"
+        [src]="cards()?.imgSrc"
+        [alt]="cards()?.imgAlt ?? ''"
+        [matTooltip]="cards()?.tooltip ?? ''"
+        matTooltipPosition="left"
+        [matTooltipShowDelay]="1000"
+        (error)="$any($event.target).style.display = 'none'">
 
       <mat-card-content>
-        <p [innerHTML]="cards?.content"></p> 
-      </mat-card-content>
-
-      <mat-card-actions>
-        <a mat-button 
-          *ngFor="let button of cards?.buttons" 
-          [href]="button?.link"
-          target="_blank" 
-          [style.color]="button?.color">
-          {{ button?.text }}
-        </a>
-      </mat-card-actions>
-    </mat-card>
-  </div>
-</body>
-
-<body *isMobile style="margin-bottom: 64px">
-  <!-- Introduction card -->
-    <mat-card class="landing-card-mobile">
-      <mat-card-header>
-        <div mat-card-avatar class="avatar-image"></div>
-        <mat-card-title>{{ cards?.title }}</mat-card-title>
-        <mat-card-subtitle>{{ cards?.subtitle }}</mat-card-subtitle>
-      </mat-card-header>
-
-      <img mat-card-image 
-        [src]="cards?.imgSrc" 
-        [alt]="cards?.imgAlt"
-        [matTooltip]="cards?.tooltip" 
-        matTooltipPosition="left" 
-        matTooltipShowDelay="1000">
-
-      <mat-card-content>
-        <p [innerHTML]="cards?.content"></p>
+        <p [innerHTML]="cards()?.content"></p>
       </mat-card-content>
 
       <mat-card-actions>
         <a mat-button
-          *ngFor="let button of cards?.buttons" 
-          [href]="button?.link"
-          target="_blank" 
-          [style.color]="button?.color">
-          {{ button?.text }}
+          *ngFor="let button of cards()?.buttons"
+          [href]="button.link"
+          target="_blank"
+          rel="noopener noreferrer"
+          [style.color]="button.color">
+          {{ button.text }}
         </a>
       </mat-card-actions>
     </mat-card>
-</body>
+  </div>
+</div>
+
+<div class="page-body" *isMobile style="margin-bottom: 64px">
+  <!-- Introduction card -->
+  <mat-card class="landing-card-mobile">
+    <mat-card-header>
+      <div mat-card-avatar class="avatar-image"></div>
+      <mat-card-title>{{ cards()?.title }}</mat-card-title>
+      <mat-card-subtitle>{{ cards()?.subtitle }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <img mat-card-image
+      *ngIf="cards()?.imgSrc"
+      [src]="cards()?.imgSrc"
+      [alt]="cards()?.imgAlt ?? ''"
+      [matTooltip]="cards()?.tooltip ?? ''"
+      matTooltipPosition="left"
+      [matTooltipShowDelay]="1000"
+        (error)="$any($event.target).style.display = 'none'">
+
+    <mat-card-content>
+      <p [innerHTML]="cards()?.content"></p>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <a mat-button
+        *ngFor="let button of cards()?.buttons"
+        [href]="button.link"
+        target="_blank"
+        rel="noopener noreferrer"
+        [style.color]="button.color">
+        {{ button.text }}
+      </a>
+    </mat-card-actions>
+  </mat-card>
+</div>

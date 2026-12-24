@@ -1,55 +1,73 @@
-body {
-  overflow-x: hidden;
-  overflow-y: auto; 
+:host {
+  display: block;
+  height: 100%;
 }
 
-.column-left { 
-  float: left;
-  width: 50%; 
+.page-body {
   height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
 
-  font-size: 12vw;
+.column-left {
+  float: left;
+  width: 45%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 11vw;
   text-align: center;
 }
 
-.column-right { 
-  float: right; 
-  width: 50%;
+.column-right {
+  float: right;
+  width: 55%;
   height: 100%;
-  vertical-align: middle;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 16px 40px 16px 16px;
 }
 
 /* Left side of home page */
 .splash-text {
   font-size: inherit;
   font-weight: 100;
+  line-height: 1.1;
   color: white;
-  margin-left: 20%;
+  margin: 0 0 0 12%;
 }
 
 .splash-text-sub {
   font-size: 2vw;
   font-weight: 100;
+  line-height: 1.4;
   color: white;
-  margin-left: 20%;
-  margin-top: -16vw; /* Needed to have main text next to sub */
+  margin: 1vw 0 0 12%;
 }
 
 /* Right side of home page */
 .landing-card-desktop {
-  width: 25vw;
-  position: relative;
-  top: 47.5%;
-  left: 45%;
-  transform: translate(-50%, -50%);
+  width: clamp(440px, 40vw, 620px);
+  max-width: 100%;
+}
+
+.landing-card-desktop img[mat-card-image] {
+  max-height: 36vh;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.landing-card-desktop mat-card-content p {
+  margin: 0 0 8px;
 }
 
 .landing-card-mobile {
-  margin-top: 5%;
-  margin-bottom: 5%;
-  margin-left: 5%;
-  margin-right: 5%;
-  width: stretch;
+  margin: 5%;
+  width: auto;
 }
 
 .spacer {
@@ -57,5 +75,7 @@ body {
 }
 
 mat-card-actions {
-  display: inline-block;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
 }

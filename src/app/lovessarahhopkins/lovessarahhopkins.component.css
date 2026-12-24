@@ -1,6 +1,7 @@
-body {
-  height: stretch;
+.page-body {
+  height: 100%;
   width: 100%;
+  box-sizing: border-box;
   overflow-x: hidden;
   overflow-y: auto;
   padding-bottom: 64px;
@@ -8,7 +9,7 @@ body {
 
 .margin-desktop {
   padding-left: 30%;
-  padding-right: 30%; 
+  padding-right: 30%;
 }
 
 mat-card {

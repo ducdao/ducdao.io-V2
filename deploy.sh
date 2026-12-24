@@ -1,5 +1,5 @@
 #!/bin/bash
+set -e
 
-ng build --prod
-firebase init
-firebase deploy
+npm run build
+npx firebase-tools deploy --only hosting

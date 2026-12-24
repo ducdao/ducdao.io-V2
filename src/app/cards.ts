@@ -1,11 +1,12 @@
 import { Buttons } from './buttons';
 
-export class Cards {
-  content: String;
-  imgAlt: String;
-  imgSrc: String;
-  subtitle: String;
-  title: String;
-  tooltip?: String;
+export interface Cards {
+  content: string;
+  imgAlt: string;
+  imgSrc: string;
+  order?: number;
+  subtitle: string;
+  title: string;
+  tooltip?: string;
   buttons?: Buttons[];
 }

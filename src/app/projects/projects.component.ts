@@ -1,37 +1,49 @@
-import { CardsService } from './../cards.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatTooltipModule } from '@angular/material/tooltip';
+
+import { Cards } from '../cards';
+import { CardsService } from '../cards.service';
+import { IsDesktopDirective, IsMobileDirective } from '../responsive.directives';
 
 @Component({
-   selector: 'app-projects',
-   templateUrl: './projects.component.html',
-   styleUrls: ['./projects.component.css']
+  selector: 'app-projects',
+  standalone: true,
+  imports: [
+    CommonModule,
+    MatCardModule,
+    MatButtonModule,
+    MatTooltipModule,
+    IsDesktopDirective,
+    IsMobileDirective
+  ],
+  templateUrl: './projects.component.html',
+  styleUrls: ['./projects.component.css']
 })
 export class ProjectsComponent implements OnInit {
-   FBCardData: any;
-   allCards: any[] = [];
+  readonly allCards = signal<Cards[]>([]);
+  readonly leftCards = signal<Cards[]>([]);
+  readonly rightCards = signal<Cards[]>([]);
 
-   // Cards on the left/right side, determined by order attribute
-   leftCards: any[] = [];
-   rightCards: any[] = [];
+  private readonly cardsService = inject(CardsService);
+  private readonly destroyRef = inject(DestroyRef);
 
-   constructor(private CardsService: CardsService) { }
-
-   ngOnInit() {
-      // Get card information from Firebase
-      this.CardsService.getCards('projects').valueChanges().subscribe(cards => {
-         console.log(cards);
-         this.FBCardData = cards;
-
-         // Create array of cards
-         for (let card in this.FBCardData) {
-            this.allCards.push(this.FBCardData[card]);
-         }
-
-         this.CardsService.sortCards(this.allCards);
-         this.CardsService.splitCards(this.allCards, this.leftCards, this.rightCards);
-
-         console.log("SORTED BY ORDER: ");
-         console.log(this.allCards);
-      })
-   }
+  ngOnInit(): void {
+    this.cardsService
+      .getCards('projects')
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((cards) => {
+        const sorted = [...cards];
+        const left: Cards[] = [];
+        const right: Cards[] = [];
+        this.cardsService.sortCards(sorted);
+        this.cardsService.splitCards(sorted, left, right);
+        this.allCards.set(sorted);
+        this.leftCards.set(left);
+        this.rightCards.set(right);
+      });
+  }
 }

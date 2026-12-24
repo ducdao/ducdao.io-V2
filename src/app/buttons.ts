@@ -1,5 +1,5 @@
-export class Buttons {
-  color: String;
-  link: String;
-  text: String;
+export interface Buttons {
+  color: string;
+  link: string;
+  text: string;
 }
