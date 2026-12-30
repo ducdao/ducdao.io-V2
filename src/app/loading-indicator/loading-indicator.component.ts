@@ -33,10 +33,17 @@ import { Component, Input } from '@angular/core';
     }
 
     .m3-morph-shape {
-      width: 30px;
-      height: 30px;
+      width: 34px;
+      height: 34px;
       background-color: var(--mat-sys-on-primary-container);
-      animation: m3-expressive-morph 2.4s cubic-bezier(0.38, 1.21, 0.22, 1) infinite;
+      -webkit-mask-image: var(--m3-cookie-mask);
+      mask-image: var(--m3-cookie-mask);
+      -webkit-mask-size: 100% 100%;
+      mask-size: 100% 100%;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      will-change: transform;
+      animation: m3-expressive-morph 2.2s cubic-bezier(0.38, 1.21, 0.22, 1) infinite;
     }
 
     .m3-loader-label {
@@ -49,24 +56,19 @@ import { Component, Input } from '@angular/core';
 
     @keyframes m3-expressive-morph {
       0% {
-        border-radius: 50%;
-        transform: rotate(0deg) scale(0.92);
+        transform: rotate(0deg) scale(0.88);
       }
       25% {
-        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-        transform: rotate(90deg) scale(1.06);
+        transform: rotate(90deg) scale(1.08);
       }
       50% {
-        border-radius: 26%;
-        transform: rotate(180deg) scale(0.95);
+        transform: rotate(180deg) scale(0.92);
       }
       75% {
-        border-radius: 68% 32% 38% 62% / 62% 58% 42% 38%;
-        transform: rotate(270deg) scale(1.06);
+        transform: rotate(270deg) scale(1.08);
       }
       100% {
-        border-radius: 50%;
-        transform: rotate(360deg) scale(0.92);
+        transform: rotate(360deg) scale(0.88);
       }
     }
   `]

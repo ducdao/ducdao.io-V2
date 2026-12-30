@@ -1,22 +1,22 @@
 @keyframes m3-hero-enter {
   from {
     opacity: 0;
-    transform: translateY(38px) scaleX(0.8) scaleY(0.9);
+    transform: translate3d(0, 28px, 0) scaleX(0.82) scaleY(0.94);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scaleX(0.86) scaleY(1);
+    transform: translate3d(0, 0, 0) scaleX(0.86) scaleY(1);
   }
 }
 
 @keyframes m3-pill-pop {
   from {
     opacity: 0;
-    transform: translateY(24px) scale(0.84);
+    transform: translate3d(0, 18px, 0) scale(0.88);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -57,13 +57,12 @@
   transform-origin: left center;
   color: #fff;
   text-shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
-  animation: m3-hero-enter 720ms var(--m3-spring-expressive) both;
-  transition: transform 500ms var(--m3-spring-expressive), letter-spacing 420ms var(--m3-spring-spatial);
+  animation: m3-hero-enter 540ms var(--m3-spring-fast-spatial) both;
+  transition: transform 400ms var(--m3-spring-expressive);
 }
 
 .splash-text:hover {
-  transform: scaleX(0.91) translateY(-4px);
-  letter-spacing: 0.005em;
+  transform: translate3d(0, -4px, 0) scaleX(0.91);
 }
 
 /* Echoes the rounded squircle AM pill badge from the Pixel Clock widget */
@@ -76,23 +75,16 @@
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.02;
-  background-color: color-mix(in srgb, var(--mat-sys-tertiary-container) 90%, transparent);
+  background-color: color-mix(in srgb, var(--mat-sys-tertiary-container) 96%, transparent);
   color: var(--mat-sys-on-tertiary-container);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--mat-sys-level2);
   border: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 45%, transparent);
-  animation: m3-pill-pop 660ms var(--m3-spring-expressive) 120ms both;
-  transition:
-    transform 480ms var(--m3-spring-expressive),
-    border-radius 440ms var(--m3-spring-expressive),
-    box-shadow 260ms var(--m3-spring-effects);
+  animation: m3-pill-pop 520ms var(--m3-spring-fast-spatial) 90ms both;
+  transition: transform 380ms var(--m3-spring-expressive);
 }
 
 .splash-pill:hover {
-  transform: translateY(-4px) scale(1.035);
-  border-radius: 16px;
-  box-shadow: var(--mat-sys-level4);
+  transform: translate3d(0, -4px, 0) scale(1.035);
 }
 
 .card-column {

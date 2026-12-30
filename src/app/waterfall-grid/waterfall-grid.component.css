@@ -22,6 +22,7 @@
   flex-direction: column;
   gap: 24px;
   min-width: 0;
+  contain: layout style;
 }
 
 /* Foldable Book Posture: align the two waterfall columns cleanly to left/right display segments */

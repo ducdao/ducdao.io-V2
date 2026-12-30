@@ -1,9 +1,9 @@
 @keyframes m3-gentle-float {
   0%, 100% {
-    transform: translateY(0) rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
   50% {
-    transform: translateY(-8px) rotate(-1.5deg);
+    transform: translate3d(0, -8px, 0) rotate(-1.5deg);
   }
 }
 
@@ -22,9 +22,7 @@
   width: 100%;
   padding: 36px 28px;
   border-radius: 28px;
-  background-color: color-mix(in srgb, var(--mat-sys-surface-container-high) 86%, transparent);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background-color: color-mix(in srgb, var(--mat-sys-surface-container-high) 94%, transparent);
   border: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 55%, transparent);
   box-shadow: var(--mat-sys-level3);
   animation: m3-card-enter 680ms var(--m3-spring-expressive) both;
@@ -59,20 +57,14 @@ h2 {
 
 .home-pill {
   border-radius: 9999px !important;
-  transition:
-    border-radius 420ms var(--m3-spring-expressive),
-    transform 420ms var(--m3-spring-expressive),
-    box-shadow 240ms var(--m3-spring-effects);
+  transition: transform 340ms var(--m3-spring-expressive);
 }
 
 .home-pill:hover {
-  border-radius: 14px !important;
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: var(--mat-sys-level3);
+  transform: translate3d(0, -2px, 0) scale(1.05);
 }
 
 .home-pill:active {
-  border-radius: 10px !important;
   transform: scale(0.95);
 }
 
