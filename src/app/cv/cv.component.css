@@ -58,15 +58,19 @@
 }
 
 .cv-actions a:hover {
-  transform: translate3d(0, -2px, 0) scale(1.03);
+  transform: translate3d(0, -1px, 0);
 }
 
 .cv-actions a:hover .material-symbols-rounded {
-  transform: translateY(-1px) scale(1.15);
+  transform: translate3d(0, -1px, 0) scale(1.14);
 }
 
 .cv-actions a:active {
-  transform: scale(0.95);
+  transform: translate3d(0, 0, 0);
+}
+
+.cv-actions a:active .mdc-button__label {
+  transform: scale(0.97);
 }
 
 /* No transform fill-mode or overflow:hidden clip around cross-origin iframe so wheel/touch scrolling works natively */

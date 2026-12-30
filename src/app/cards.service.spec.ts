@@ -152,4 +152,22 @@ describe('CardsService', () => {
       vi.useRealTimers();
     }
   });
+
+  it('should repair broken/hijacked/missing card button URLs and drop dead repo buttons', () => {
+    const normalized = service.normalizeButtons([
+      { text: 'GREETINGS, FRIEND', link: 'https://hearthstone.gamepedia.com/Thrall', color: 'orange' },
+      { text: 'OXNARD CENSUS', link: 'http://censusviewer.com/city/CA/Oxnard', color: 'white' },
+      { text: 'RAZER PHONE', link: 'https://www.razer.com/mobile/razer-phone', color: '#47e00b' },
+      { text: 'HOME ALONE', link: '', color: '' },
+      { text: 'SOURCE', link: 'https://github.com/ducdao/Dino', color: '#9C27B0' },
+      { text: 'EMPTY', link: '', color: '' }
+    ]);
+
+    expect(normalized).toEqual([
+      { text: 'GREETINGS, FRIEND', link: 'https://hearthstone.wiki.gg/wiki/Thrall', color: 'orange' },
+      { text: 'OXNARD CENSUS', link: 'https://en.wikipedia.org/wiki/Oxnard,_California#Demographics', color: 'white' },
+      { text: 'RAZER PHONE', link: 'https://en.wikipedia.org/wiki/Razer_Phone', color: '#47e00b' },
+      { text: 'HOME ALONE', link: 'https://en.wikipedia.org/wiki/Home_Alone', color: '' }
+    ]);
+  });
 });

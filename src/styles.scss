@@ -337,16 +337,34 @@ html.light-theme body::before {
   padding: 12px 20px 20px;
 }
 
+// Keep every Material button's clickable hitbox 100% full-surface and stationary on press
+.mat-mdc-button-base {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.mat-mdc-button-base .mat-focus-indicator {
+  pointer-events: none;
+}
+
 .m3-button-group .m3-action-btn {
   flex: 1 1 auto;
   min-width: fit-content;
   border-radius: 9999px !important;
-  transition: transform 340ms var(--m3-spring-fast-spatial);
+  transition: transform 280ms var(--m3-spring-fast-spatial);
+}
+
+.m3-button-group .m3-action-btn .mdc-button__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
 }
 
 .m3-button-group .m3-action-btn:hover,
 .m3-button-group .m3-action-btn:focus-visible {
-  transform: translate3d(0, -2px, 0) scale(1.03);
+  transform: translate3d(0, -1px, 0);
 }
 
 .m3-button-group .m3-action-btn:hover .m3-btn-dot {
@@ -354,7 +372,11 @@ html.light-theme body::before {
 }
 
 .m3-button-group .m3-action-btn:active {
-  transform: scale(0.95);
+  transform: translate3d(0, 0, 0);
+}
+
+.m3-button-group .m3-action-btn:active .mdc-button__label {
+  transform: scale(0.97);
 }
 
 .m3-btn-dot {

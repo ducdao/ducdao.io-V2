@@ -61,11 +61,15 @@ h2 {
 }
 
 .home-pill:hover {
-  transform: translate3d(0, -2px, 0) scale(1.05);
+  transform: translate3d(0, -1px, 0);
 }
 
 .home-pill:active {
-  transform: scale(0.95);
+  transform: translate3d(0, 0, 0);
+}
+
+.home-pill:active .mdc-button__label {
+  transform: scale(0.97);
 }
 
 :host-context(html.m2-theme) .not-found-card {

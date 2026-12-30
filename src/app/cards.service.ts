@@ -4,6 +4,7 @@ import { FirebaseApp, getApp, getApps, initializeApp } from 'firebase/app';
 import { Database, getDatabase, onValue, ref } from 'firebase/database';
 
 import { firebaseConfig } from '../environments/firebase.config';
+import { Buttons } from './buttons';
 import { Cards } from './cards';
 
 const FIREBASE_STORAGE_BACKUP_MAP: Record<string, string> = {
@@ -54,6 +55,36 @@ const EXTERNAL_ASSET_MAP: Record<string, string> = {
     'assets/images/starcraft2.webp'
 };
 
+// Fix dead (404), hijacked, and outdated HTTP card button links; empty string omits permanently dead repo buttons
+const BUTTON_LINK_OVERRIDES: Record<string, string> = {
+  'https://hearthstone.gamepedia.com/Thrall': 'https://hearthstone.wiki.gg/wiki/Thrall',
+  'https://www.haascnc.com/index.html': 'https://www.haascnc.com/',
+  'https://github.com/GigaMatt/ARound-ARKit-Project':
+    'https://github.com/LoudMouthMatthew/ARound_Me-ARKit-Project',
+  'https://github.com/ducdao/Dino': '',
+  'http://catalog.calpoly.edu/search/?P=CSC%20371':
+    'https://catalog.calpoly.edu/search/?P=CSC%20371',
+  'http://catalog.calpoly.edu/search/?P=CSC%20436':
+    'https://catalog.calpoly.edu/search/?P=CSC%20436',
+  'http://mallet.cs.umass.edu/': 'https://mimno.github.io/Mallet/index',
+  'https://angular.io/': 'https://angular.dev/',
+  'https://material.angular.io/': 'https://material.angular.dev/',
+  'https://www.channelislandshigh.us/':
+    'https://www.oxnardunion.org/channel-islands-high-school',
+  'https://us.battle.net/heroes/en/': 'https://heroesofthestorm.blizzard.com/en-us/',
+  'http://us.battle.net/sc2/en/': 'https://starcraft2.blizzard.com/en-us/',
+  'http://citeseerx.ist.psu.edu/viewdoc/download;jsessionid=8FFF37DC3D181AFC526A523B50B264DB?doi=10.1.1.692.5124&rep=rep1&type=pdf':
+    'https://en.wikipedia.org/wiki/Vietnamese_Americans',
+  'http://censusviewer.com/city/CA/Oxnard':
+    'https://en.wikipedia.org/wiki/Oxnard,_California#Demographics',
+  'https://www.razer.com/mobile/razer-phone': 'https://en.wikipedia.org/wiki/Razer_Phone'
+};
+
+// Backfill known buttons whose link field is missing in Firebase RTDB
+const MISSING_BUTTON_LINK_BY_TEXT: Record<string, string> = {
+  'HOME ALONE': 'https://en.wikipedia.org/wiki/Home_Alone'
+};
+
 const FIREBASE_STORAGE_OBJECT_RE =
   /^https:\/\/firebasestorage\.googleapis\.com\/v0\/b\/ducdaoio-cb867\.appspot\.com\/o\/([^?]+)/;
 
@@ -94,6 +125,36 @@ export class CardsService {
     return FIREBASE_STORAGE_BACKUP_MAP[filename] ?? '';
   }
 
+  // Repair broken/hijacked/missing card button URLs and drop unresolvable dead links
+  normalizeButtons(buttons?: Buttons[]): Buttons[] | undefined {
+    if (!buttons?.length) {
+      return buttons;
+    }
+    const resolved: Buttons[] = [];
+    for (const btn of buttons) {
+      const rawLink = btn.link?.trim() ?? '';
+      let link = rawLink;
+      if (!link && btn.text && MISSING_BUTTON_LINK_BY_TEXT[btn.text]) {
+        link = MISSING_BUTTON_LINK_BY_TEXT[btn.text];
+      } else if (Object.prototype.hasOwnProperty.call(BUTTON_LINK_OVERRIDES, link)) {
+        link = BUTTON_LINK_OVERRIDES[link];
+      }
+      if (link) {
+        resolved.push({ ...btn, link });
+      }
+    }
+    return resolved;
+  }
+
+  private mapRawCard(raw: Cards): Cards {
+    return {
+      ...raw,
+      imgSrc: this.resolveImageSrc(raw.imgSrc),
+      fallbackImgSrc: this.getFallbackImageSrc(raw.imgSrc),
+      buttons: this.normalizeButtons(raw.buttons)
+    };
+  }
+
   // Get cached real-time cards for a page, with offline fallback to bundled JSON snapshot
   getCards(page: string): Observable<Cards[]> {
     const cached = this.pageCache.get(page);
@@ -108,12 +169,7 @@ export class CardsService {
         (snapshot) => {
           const items: Cards[] = [];
           snapshot.forEach((child) => {
-            const raw = child.val() as Cards;
-            items.push({
-              ...raw,
-              imgSrc: this.resolveImageSrc(raw.imgSrc),
-              fallbackImgSrc: this.getFallbackImageSrc(raw.imgSrc)
-            });
+            items.push(this.mapRawCard(child.val() as Cards));
           });
           this.ngZone.run(() => subscriber.next(items));
         },
@@ -147,11 +203,7 @@ export class CardsService {
         if (!pageObj) {
           return [];
         }
-        return Object.values(pageObj).map((raw) => ({
-          ...raw,
-          imgSrc: this.resolveImageSrc(raw.imgSrc),
-          fallbackImgSrc: this.getFallbackImageSrc(raw.imgSrc)
-        }));
+        return Object.values(pageObj).map((raw) => this.mapRawCard(raw));
       })
     );
   }

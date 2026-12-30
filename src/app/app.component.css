@@ -109,6 +109,7 @@
 
 .nav-pill {
   display: inline-flex;
+  touch-action: manipulation;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -139,6 +140,11 @@
 }
 
 .nav-pill:active {
+  transform: translate3d(0, 0, 0);
+}
+
+.nav-pill:active .nav-pill-label,
+.nav-pill:active .nav-pill-icon {
   transform: scale(0.94);
 }
 
@@ -168,15 +174,15 @@
 .theme-toggle-btn {
   color: var(--mat-sys-on-surface);
   flex-shrink: 0;
-  transition: transform 420ms var(--m3-spring-expressive) !important;
+  touch-action: manipulation;
 }
 
-.theme-toggle-btn:hover {
+.theme-toggle-btn:hover .material-symbols-rounded {
   transform: rotate(22deg) scale(1.1);
 }
 
-.theme-toggle-btn:active {
-  transform: rotate(180deg) scale(0.9);
+.theme-toggle-btn:active .material-symbols-rounded {
+  transform: rotate(180deg) scale(0.92);
 }
 
 /* Main viewport container (uses native document scrolling so mobile touch drags work everywhere) */
@@ -246,6 +252,7 @@
 
 .m3-fab-menu-pill {
   display: inline-flex;
+  touch-action: manipulation;
   align-items: center;
   gap: 12px;
   height: 48px;
@@ -264,16 +271,16 @@
 
 .m3-fab-menu-pill:hover,
 .m3-fab-menu-pill:focus-visible {
-  transform: translate3d(-6px, 0, 0) scale(1.045);
+  transform: translate3d(-4px, 0, 0);
 }
 
 .m3-fab-menu-pill:hover .fab-item-icon,
 .m3-fab-menu-pill:hover .fab-item-fa {
-  transform: scale(1.16) rotate(-6deg);
+  transform: scale(1.14) rotate(-6deg);
 }
 
 .m3-fab-menu-pill:active {
-  transform: translate3d(-2px, 0, 0) scale(0.96);
+  transform: translate3d(-2px, 0, 0);
 }
 
 .fab-item-icon {
@@ -297,11 +304,11 @@
 }
 
 .m3-fab-trigger:hover:not(.is-open) {
-  transform: translate3d(0, -2px, 0) scale(1.08);
+  transform: translate3d(0, -2px, 0);
 }
 
-.m3-fab-trigger:active {
-  transform: scale(0.92) !important;
+.m3-fab-trigger:active .fab-trigger-icon {
+  transform: scale(0.9);
 }
 
 .m3-fab-trigger.is-open {
@@ -428,6 +435,7 @@
 /* M3 / M2 Design Era Switcher Pill */
 .design-toggle-btn {
   display: inline-flex;
+  touch-action: manipulation;
   align-items: center;
   justify-content: center;
   height: 32px;
@@ -449,11 +457,11 @@
 }
 
 .design-toggle-btn:hover {
-  transform: scale(1.08);
+  transform: translate3d(0, -1px, 0);
 }
 
 .design-toggle-btn:active {
-  transform: scale(0.92);
+  transform: translate3d(0, 0, 0);
 }
 
 /* =========================================================================
