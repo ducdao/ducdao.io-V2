@@ -7,7 +7,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 
 import { Cards } from '../cards';
 import { CardsService } from '../cards.service';
-import { IsDesktopDirective, IsMobileDirective } from '../responsive.directives';
+import { ImageFallbackDirective } from '../image-fallback.directive';
+import { LoadingIndicatorComponent } from '../loading-indicator/loading-indicator.component';
 
 @Component({
   selector: 'app-home',
@@ -17,14 +18,17 @@ import { IsDesktopDirective, IsMobileDirective } from '../responsive.directives'
     MatCardModule,
     MatButtonModule,
     MatTooltipModule,
-    IsDesktopDirective,
-    IsMobileDirective
+    ImageFallbackDirective,
+    LoadingIndicatorComponent
   ],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements OnInit {
   readonly cards = signal<Cards | undefined>(undefined);
+  readonly loading = signal(true);
+  readonly bioExpanded = signal(false);
+  readonly captionOpen = signal(false);
 
   private readonly cardsService = inject(CardsService);
   private readonly destroyRef = inject(DestroyRef);
@@ -33,8 +37,22 @@ export class HomeComponent implements OnInit {
     this.cardsService
       .getCards('home')
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((cards) => {
-        this.cards.set(cards[0]);
+      .subscribe({
+        next: (cards) => {
+          this.cards.set(cards[0]);
+          this.loading.set(false);
+        },
+        error: () => {
+          this.loading.set(false);
+        }
       });
+  }
+
+  toggleBio(): void {
+    this.bioExpanded.update((v) => !v);
+  }
+
+  toggleCaption(): void {
+    this.captionOpen.update((v) => !v);
   }
 }

@@ -1,0 +1,51 @@
+<section class="cards-shell">
+  <div class="waterfall-grid" [style.--waterfall-cols]="columns().length">
+    <div class="waterfall-column" *ngFor="let column of columns()">
+      <mat-card
+        class="expressive-card"
+        *ngFor="let item of column"
+        [style.--card-index]="item.index">
+        <mat-card-header>
+          <div mat-card-avatar class="avatar-image"></div>
+          <mat-card-title>{{ item.card.title }}</mat-card-title>
+          <mat-card-subtitle>{{ item.card.subtitle }}</mat-card-subtitle>
+        </mat-card-header>
+
+        <div class="card-media-frame" *ngIf="item.card.imgSrc">
+          <img
+            [src]="item.card.imgSrc"
+            [alt]="item.card.imgAlt"
+            loading="lazy"
+            decoding="async"
+            [matTooltip]="item.card.tooltip ?? ''"
+            matTooltipPosition="above"
+            [matTooltipShowDelay]="600"
+            matTooltipTouchGestures="off"
+            [appFallbackImg]="item.card.fallbackImgSrc">
+        </div>
+
+        <p class="touch-caption" *ngIf="item.card.tooltip">
+          <span class="material-symbols-rounded touch-caption-icon" aria-hidden="true">info</span>
+          <span>{{ item.card.tooltip }}</span>
+        </p>
+
+        <mat-card-content>
+          <div [innerHTML]="item.card.content"></div>
+        </mat-card-content>
+
+        <mat-card-actions class="m3-button-group" *ngIf="item.card.buttons?.length">
+          <a *ngFor="let button of item.card.buttons; let i = index"
+            class="m3-action-btn"
+            [matButton]="i === 0 ? 'filled' : 'tonal'"
+            [href]="button.link"
+            [style.--m2-btn-color]="button.color"
+            target="_blank"
+            rel="noopener noreferrer">
+            <span class="m3-btn-dot" *ngIf="i > 0 && button.color" [style.background-color]="button.color" aria-hidden="true"></span>
+            {{ button.text }}
+          </a>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</section>

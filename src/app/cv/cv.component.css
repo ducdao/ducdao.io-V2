@@ -1,9 +1,104 @@
 :host {
   display: block;
-  height: 100%;
 }
 
-.page-body {
+.cv-shell {
+  height: calc(100dvh - 82px - env(safe-area-inset-top));
+  min-height: 540px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px clamp(12px, 3vw, 28px) 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cv-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px 10px 22px;
+  border-radius: 24px;
+  background-color: color-mix(in srgb, var(--mat-sys-surface-container-high) 86%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 55%, transparent);
+  box-shadow: var(--mat-sys-level2);
+  animation: m3-card-enter 560ms var(--m3-spring-expressive) both;
+}
+
+.cv-title {
+  font-family: 'Space Grotesk', 'Roboto Flex', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 1.05rem;
+  color: var(--mat-sys-on-surface);
+}
+
+.cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cv-actions a {
+  border-radius: 9999px !important;
+  transition:
+    border-radius 420ms var(--m3-spring-expressive),
+    transform 420ms var(--m3-spring-fast-spatial),
+    box-shadow 240ms var(--m3-spring-effects);
+}
+
+.cv-actions a:hover {
+  border-radius: 14px !important;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: var(--mat-sys-level2);
+}
+
+.cv-actions a:hover .material-symbols-rounded {
+  transform: translateY(-1px) scale(1.15);
+}
+
+.cv-actions a:active {
+  border-radius: 10px !important;
+  transform: scale(0.95);
+}
+
+.cv-frame {
+  flex: 1 1 auto;
+  min-height: 460px;
+  width: 100%;
+  border-radius: 28px;
   overflow: hidden;
-  height: 97%;
+  background-color: var(--mat-sys-surface-container-high);
+  border: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 55%, transparent);
+  box-shadow: var(--mat-sys-level3);
+  animation: m3-card-enter 660ms var(--m3-spring-expressive) 110ms both;
+}
+
+.cv-frame iframe {
+  border: 0;
+  display: block;
+}
+
+:host-context(html.m2-theme) .cv-action-bar,
+:host-context(html.m2-theme) .cv-frame {
+  border-radius: 4px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  animation: none;
+}
+
+:host-context(html.m2-theme) .cv-title {
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+:host-context(html.m2-theme) .cv-actions a {
+  border-radius: 4px !important;
+  transform: none !important;
 }

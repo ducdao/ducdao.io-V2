@@ -1,69 +1,46 @@
-<div class="page-body margin-desktop" *isDesktop>
-  <mat-card *ngFor="let card of allCards()">
+<app-loading-indicator *ngIf="loading()" label="Loading memories..."></app-loading-indicator>
+
+<section class="editorial-stack" *ngIf="!loading()">
+  <mat-card class="expressive-card" *ngFor="let card of allCards(); let idx = index" [style.--card-index]="idx">
     <mat-card-header>
       <div mat-card-avatar class="avatar-image"></div>
       <mat-card-title>{{ card.title }}</mat-card-title>
       <mat-card-subtitle>{{ card.subtitle }}</mat-card-subtitle>
     </mat-card-header>
 
-    <img mat-card-image
-      *ngIf="card.imgSrc"
-      style="max-width:100%;"
-      [src]="card.imgSrc"
-      [alt]="card.imgAlt"
-      [matTooltip]="card.tooltip ?? ''"
-      matTooltipPosition="above"
-      [matTooltipShowDelay]="1000"
-        (error)="$any($event.target).style.display = 'none'">
+    <div class="card-media-frame" *ngIf="card.imgSrc">
+      <img
+        [src]="card.imgSrc"
+        [alt]="card.imgAlt"
+        loading="lazy"
+        decoding="async"
+        [matTooltip]="card.tooltip ?? ''"
+        matTooltipPosition="above"
+        [matTooltipShowDelay]="600"
+          matTooltipTouchGestures="off"
+        [appFallbackImg]="card.fallbackImgSrc">
+    </div>
+
+    <p class="touch-caption" *ngIf="card.tooltip">
+      <span class="material-symbols-rounded touch-caption-icon" aria-hidden="true">info</span>
+      <span>{{ card.tooltip }}</span>
+    </p>
 
     <mat-card-content>
-      <p [innerHTML]="card.content"></p>
+      <div [innerHTML]="card.content"></div>
     </mat-card-content>
 
-    <mat-card-actions>
-      <a mat-button
-        *ngFor="let button of card.buttons"
+    <mat-card-actions class="m3-button-group" *ngIf="card.buttons?.length">
+      <a *ngFor="let button of card.buttons; let i = index"
+        class="m3-action-btn"
+        [matButton]="i === 0 ? 'filled' : 'tonal'"
         [href]="button.link"
+          [style.--m2-btn-color]="button.color"
         target="_blank"
-        rel="noopener noreferrer"
-        [style.color]="button.color">
+        rel="noopener noreferrer">
+        <span class="m3-btn-dot" *ngIf="i > 0 && button.color" [style.background-color]="button.color" aria-hidden="true"></span>
         {{ button.text }}
       </a>
     </mat-card-actions>
   </mat-card>
-</div>
-
-<div class="page-body" *isMobile>
-  <mat-card *ngFor="let card of allCards()">
-    <mat-card-header>
-      <div mat-card-avatar class="avatar-image"></div>
-      <mat-card-title>{{ card.title }}</mat-card-title>
-      <mat-card-subtitle>{{ card.subtitle }}</mat-card-subtitle>
-    </mat-card-header>
-
-    <img mat-card-image
-      *ngIf="card.imgSrc"
-      style="max-width:100%;"
-      [src]="card.imgSrc"
-      [alt]="card.imgAlt"
-      [matTooltip]="card.tooltip ?? ''"
-      matTooltipPosition="above"
-      [matTooltipShowDelay]="1000"
-        (error)="$any($event.target).style.display = 'none'">
-
-    <mat-card-content>
-      <p [innerHTML]="card.content"></p>
-    </mat-card-content>
-
-    <mat-card-actions>
-      <a mat-button
-        *ngFor="let button of card.buttons"
-        [href]="button.link"
-        target="_blank"
-        rel="noopener noreferrer"
-        [style.color]="button.color">
-        {{ button.text }}
-      </a>
-    </mat-card-actions>
-  </mat-card>
-</div>
+</section>

@@ -31,20 +31,10 @@
               "src/assets",
               "src/favicon.ico",
               "src/favicon.svg",
-              {
-                "glob": "*.{jpg,jpeg,png,webp,gif}",
-                "input": "images",
-                "output": "assets/images"
-              },
-              {
-                "glob": "ducdao.png",
-                "input": "src",
-                "output": "assets/images"
-              }
+              "src/manifest.webmanifest"
             ],
             "styles": [
-              "@angular/material/prebuilt-themes/pink-bluegrey.css",
-              "src/styles.css"
+              "src/styles.scss"
             ],
             "scripts": []
           },
@@ -58,8 +48,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "8kB",
-                  "maximumError": "16kB"
+                  "maximumWarning": "12kB",
+                  "maximumError": "24kB"
                 }
               ],
               "outputHashing": "all",

@@ -14,47 +14,107 @@ describe('CardsService', () => {
     expect(service).toBeTruthy();
   });
 
-  it('should map known Firebase Storage URLs to bundled local assets', () => {
-    expect(
-      service.resolveImageSrc(
-        'https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/ARound.jpg?alt=media&token=abc'
-      )
-    ).toBe('assets/images/ARound.jpg');
-    expect(
-      service.resolveImageSrc(
-        'https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/ducdao.png?alt=media&token=abc'
-      )
-    ).toBe('assets/images/ducdao.png');
+  it('should prioritize original Firebase Storage URLs first', () => {
+    const aroundUrl =
+      'https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/ARound.jpg?alt=media&token=abc';
+    const cihsUrl =
+      'https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/cihsbandvcparade2011.jpg?alt=media&token=xyz';
+    const fireflyUrl =
+      'https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/firefly(700x400).png?alt=media&token=abc';
+
+    expect(service.resolveImageSrc(aroundUrl)).toBe(aroundUrl);
+    expect(service.resolveImageSrc(cihsUrl)).toBe(cihsUrl);
+    expect(service.resolveImageSrc(fireflyUrl)).toBe(fireflyUrl);
   });
 
-  it('should preserve external URLs and unknown Firebase Storage URLs', () => {
+  it('should provide bundled local WebP backup paths for Firebase Storage URLs', () => {
+    expect(
+      service.getFallbackImageSrc(
+        'https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/cihsbandvcparade2011.jpg?alt=media&token=xyz'
+      )
+    ).toBe('assets/images/cihsbandvcparade2011.webp');
+    expect(
+      service.getFallbackImageSrc(
+        'https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/firefly(700x400).png?alt=media&token=abc'
+      )
+    ).toBe('assets/images/firefly.webp');
+    expect(
+      service.getFallbackImageSrc(
+        'https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/2018718.jpeg?alt=media&token=abc'
+      )
+    ).toBe('assets/images/2018718.webp');
+    expect(service.getFallbackImageSrc('https://example.com/photo.jpg')).toBe('');
+    expect(service.getFallbackImageSrc(undefined)).toBe('');
+  });
+
+  it('should map dead or mixed-content third-party URLs to local WebP assets', () => {
+    expect(
+      service.resolveImageSrc(
+        'https://raw.githubusercontent.com/ducdao/Cadence-Android/main/docs/screenshots/cadence-banner.png'
+      )
+    ).toBe('assets/images/CadenceBanner.webp');
+    expect(
+      service.resolveImageSrc(
+        'https://bnetproduct-a.akamaihd.net//31/a0031372f617b683f02fe0ae163419ca-sc2-battlechest-product.jpg'
+      )
+    ).toBe('assets/images/starcraft2.webp');
+    expect(
+      service.resolveImageSrc(
+        'http://media.blizzard.com/heroes/images/icons/heroes-facebook-preview-bcon.jpg'
+      )
+    ).toBe('assets/images/heroes.webp');
+    expect(
+      service.resolveImageSrc(
+        'http://www.soarvc.org/wp-content/uploads/2014/09/Oxnard-image.jpg'
+      )
+    ).toBe('assets/images/oxnard.webp');
+  });
+
+  it('should return empty string when imgSrc is missing or empty', () => {
+    expect(service.resolveImageSrc(undefined)).toBe('');
+    expect(service.resolveImageSrc('')).toBe('');
+  });
+
+  it('should preserve unmapped external URLs', () => {
     const external = 'https://example.com/photo.jpg';
     expect(service.resolveImageSrc(external)).toBe(external);
   });
 
-  it('should sort cards in descending order', () => {
+  it('should sort cards in descending order and handle equal or missing orders', () => {
     const cards: Cards[] = [
       { title: 'First', subtitle: '', content: '', imgSrc: '', imgAlt: '', order: 1 },
+      { title: 'Missing', subtitle: '', content: '', imgSrc: '', imgAlt: '' },
       { title: 'Third', subtitle: '', content: '', imgSrc: '', imgAlt: '', order: 3 },
-      { title: 'Second', subtitle: '', content: '', imgSrc: '', imgAlt: '', order: 2 }
+      { title: 'SecondA', subtitle: '', content: '', imgSrc: '', imgAlt: '', order: 2 },
+      { title: 'SecondB', subtitle: '', content: '', imgSrc: '', imgAlt: '', order: 2 }
     ];
     service.sortCards(cards);
-    expect(cards.map((c) => c.order)).toEqual([3, 2, 1]);
+    expect(cards.map((c) => c.order ?? 0)).toEqual([3, 2, 2, 1, 0]);
   });
 
-  it('should split odd orders to leftCards and even orders to rightCards', () => {
+  it('should split odd orders to leftCards and even/missing orders to rightCards', () => {
     const allCards: Cards[] = [
       { title: 'Card 3', subtitle: '', content: '', imgSrc: '', imgAlt: '', order: 3 },
       { title: 'Card 2', subtitle: '', content: '', imgSrc: '', imgAlt: '', order: 2 },
       { title: 'Card 1', subtitle: '', content: '', imgSrc: '', imgAlt: '', order: 1 },
-      { title: 'Card 0', subtitle: '', content: '', imgSrc: '', imgAlt: '', order: 0 }
+      { title: 'Card 0', subtitle: '', content: '', imgSrc: '', imgAlt: '', order: 0 },
+      { title: 'No Order', subtitle: '', content: '', imgSrc: '', imgAlt: '' }
     ];
     const left: Cards[] = [];
     const right: Cards[] = [];
 
     service.splitCards(allCards, left, right);
 
-    expect(left.map((c) => c.order)).toEqual([3, 1]);
-    expect(right.map((c) => c.order)).toEqual([2, 0]);
+    expect(left.map((c) => c.title)).toEqual(['Card 3', 'Card 1']);
+    expect(right.map((c) => c.title)).toEqual(['Card 2', 'Card 0', 'No Order']);
+  });
+
+  it('should return the same cached Observable for repeated getCards calls on the same page', () => {
+    const first$ = service.getCards('projects');
+    const second$ = service.getCards('projects');
+    const other$ = service.getCards('faq');
+
+    expect(second$).toBe(first$);
+    expect(other$).not.toBe(first$);
   });
 });

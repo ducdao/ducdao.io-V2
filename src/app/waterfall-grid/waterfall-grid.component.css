@@ -1,0 +1,41 @@
+:host {
+  display: block;
+}
+
+.cards-shell {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 12px clamp(14px, 3vw, 32px) 96px;
+  box-sizing: border-box;
+}
+
+/* Balanced multi-column waterfall (masonry) layout: 1 col (<720px), 2 cols (720–1499px), 3 cols (>=1500px) */
+.waterfall-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--waterfall-cols, 1), minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: start;
+}
+
+.waterfall-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* Foldable Book Posture: align the two waterfall columns cleanly to left/right display segments */
+@media (horizontal-viewport-segments: 2) {
+  .cards-shell {
+    max-width: none;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .waterfall-grid {
+    grid-template-columns:
+      calc(env(viewport-segment-width 0 0) - 112px)
+      calc(env(viewport-segment-width 1 0) - 32px);
+    column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 16px);
+  }
+}

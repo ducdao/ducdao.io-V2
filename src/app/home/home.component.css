@@ -1,81 +1,497 @@
+@keyframes m3-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(38px) scaleX(0.8) scaleY(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleX(0.86) scaleY(1);
+  }
+}
+
+@keyframes m3-pill-pop {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.84);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 :host {
   display: block;
-  height: 100%;
 }
 
-.page-body {
-  height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
+/* Desktop Web (>= 901px): Single-viewport 2-column split with horizontal image-left bento card */
+.home-layout {
+  min-height: calc(100dvh - 82px - env(safe-area-inset-top));
+  display: grid;
+  grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
+  align-items: center;
+  gap: clamp(16px, 2.8vw, 44px);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 8px clamp(16px, 3vw, 40px) 16px;
+  box-sizing: border-box;
 }
 
-.column-left {
-  float: left;
-  width: 45%;
-  height: 100%;
+.hero-column {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
-  align-items: center;
-  font-size: 11vw;
-  text-align: center;
+  padding-left: clamp(0px, 2vw, 24px);
 }
 
-.column-right {
-  float: right;
-  width: 55%;
-  height: 100%;
+/* Pixel Clock M3 Expressive ultra-tall, skinny condensed geometric typography */
+.splash-text {
+  margin: 0;
+  font-family: 'Big Shoulders Display', 'Roboto Flex', sans-serif;
+  font-size: clamp(5.8rem, 13.5vw, 13rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 0.84;
+  transform: scaleX(0.86);
+  transform-origin: left center;
+  color: #fff;
+  text-shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
+  animation: m3-hero-enter 720ms var(--m3-spring-expressive) both;
+  transition: transform 500ms var(--m3-spring-expressive), letter-spacing 420ms var(--m3-spring-spatial);
+}
+
+.splash-text:hover {
+  transform: scaleX(0.91) translateY(-4px);
+  letter-spacing: 0.005em;
+}
+
+/* Echoes the rounded squircle AM pill badge from the Pixel Clock widget */
+.splash-pill {
+  margin: 18px 0 0 2px;
+  padding: 12px 28px;
+  border-radius: 26px;
+  font-family: 'Big Shoulders Display', 'Roboto Flex', sans-serif;
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.02;
+  background-color: color-mix(in srgb, var(--mat-sys-tertiary-container) 90%, transparent);
+  color: var(--mat-sys-on-tertiary-container);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--mat-sys-level2);
+  border: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 45%, transparent);
+  animation: m3-pill-pop 660ms var(--m3-spring-expressive) 120ms both;
+  transition:
+    transform 480ms var(--m3-spring-expressive),
+    border-radius 440ms var(--m3-spring-expressive),
+    box-shadow 260ms var(--m3-spring-effects);
+}
+
+.splash-pill:hover {
+  transform: translateY(-4px) scale(1.035);
+  border-radius: 16px;
+  box-shadow: var(--mat-sys-level4);
+}
+
+.card-column {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
-  padding: 16px 40px 16px 16px;
 }
 
-/* Left side of home page */
-.splash-text {
-  font-size: inherit;
-  font-weight: 100;
-  line-height: 1.1;
-  color: white;
-  margin: 0 0 0 12%;
-}
-
-.splash-text-sub {
-  font-size: 2vw;
-  font-weight: 100;
-  line-height: 1.4;
-  color: white;
-  margin: 1vw 0 0 12%;
-}
-
-/* Right side of home page */
-.landing-card-desktop {
-  width: clamp(440px, 40vw, 620px);
+.landing-card {
+  width: clamp(580px, 56vw, 820px);
   max-width: 100%;
+  --card-index: 2;
 }
 
-.landing-card-desktop img[mat-card-image] {
-  max-height: 36vh;
+/* Horizontal Bento Card: near-square portrait on the left, bio & actions on the right */
+.landing-card-grid {
+  display: grid;
+  grid-template-columns: clamp(220px, 21vw, 310px) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.landing-media-col {
+  padding: 18px 0 18px 18px;
+  display: flex;
+  align-items: center;
+}
+
+.landing-media {
+  margin: 0 !important;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+}
+
+.landing-media img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
   object-fit: cover;
   object-position: center 20%;
 }
 
-.landing-card-desktop mat-card-content p {
-  margin: 0 0 8px;
+.landing-body-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
 }
 
-.landing-card-mobile {
-  margin: 5%;
+.landing-header {
+  padding: 18px 20px 8px !important;
+  position: relative;
+}
+
+.caption-toggle-btn {
+  display: none;
+  margin-left: auto;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.home-caption-chip {
+  margin: 0 16px 6px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background-color: color-mix(in srgb, var(--mat-sys-surface-container-highest) 78%, transparent);
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  animation: m3-card-enter 380ms var(--m3-spring-fast-spatial) both;
+}
+
+.landing-content {
+  padding: 8px 20px 6px !important;
+  font-size: 0.91rem;
+  line-height: 1.48;
+}
+
+.bio-toggle-btn {
+  display: none;
+  margin-top: 4px;
+  padding: 0 10px !important;
+  height: 32px !important;
+  font-size: 0.82rem !important;
+}
+
+.bio-toggle-icon {
+  font-size: 18px;
+  vertical-align: middle;
+}
+
+.landing-actions {
+  padding: 10px 20px 18px !important;
+  gap: 6px !important;
+}
+
+.landing-btn {
+  font-size: 0.8rem !important;
+  height: 38px !important;
+  padding: 0 14px !important;
+}
+
+/* Portrait Tablets (600px–900px): Compact horizontal hero + Horizontal Bento Card */
+@media (min-width: 600px) and (max-width: 900px) {
+  .home-layout {
+    min-height: calc(100dvh - 28px);
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 18px;
+    padding: 10px 20px 20px;
+  }
+
+  .hero-column {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding-left: 0;
+  }
+
+  .splash-text {
+    font-size: clamp(4.2rem, 11vw, 6.2rem);
+    transform-origin: center center;
+  }
+
+  .splash-pill {
+    margin: 0;
+    padding: 10px 24px;
+    font-size: clamp(1.65rem, 3.6vw, 2.4rem);
+  }
+
+  .landing-card {
+    width: min(700px, 100%);
+  }
+
+  .landing-card-grid {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+
+  .landing-media-col {
+    padding: 16px 0 16px 16px;
+  }
+}
+
+/* Compact Mobile Phones & Foldable Cover Screens (< 600px): Zero-Scroll Bento Card */
+@media (max-width: 599px) {
+  .home-layout {
+    min-height: calc(100dvh - 104px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 12px;
+    padding: 4px 12px 12px;
+  }
+
+  .hero-column {
+    align-items: center;
+    text-align: center;
+    padding-left: 0;
+    gap: 8px;
+  }
+
+  .splash-text {
+    font-size: clamp(3.6rem, 18vw, 5rem);
+    transform-origin: center center;
+  }
+
+  .splash-pill {
+    margin: 0;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: clamp(1.5rem, 6.8vw, 2.15rem);
+  }
+
+  .landing-card {
+    width: 100%;
+  }
+
+  .landing-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Replace banner photo with prominent 72px scalloped cookie portrait in header */
+  .landing-media-col {
+    display: none;
+  }
+
+  .landing-header {
+    padding: 14px 14px 6px !important;
+  }
+
+  .landing-avatar {
+    width: 72px !important;
+    height: 72px !important;
+    flex-shrink: 0;
+  }
+
+  .caption-toggle-btn {
+    display: inline-flex;
+  }
+
+  .landing-content {
+    padding: 4px 16px 4px !important;
+    font-size: 0.85rem;
+    line-height: 1.42;
+  }
+
+  /* Clamp bio to 4 lines on mobile by default so the entire screen fits with zero scroll */
+  .bio-text.bio-clamped {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .bio-toggle-btn {
+    display: inline-flex;
+  }
+
+  /* Tidy 2x2 pill grid for the 4 action buttons */
+  .landing-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px !important;
+    padding: 8px 14px 14px !important;
+  }
+
+  .landing-btn {
+    width: 100%;
+    min-width: 0 !important;
+    font-size: 0.74rem !important;
+    height: 36px !important;
+    padding: 0 10px !important;
+  }
+}
+
+/* Foldable Book Posture (2 horizontal segments): Hero on left display, Card on right display */
+@media (horizontal-viewport-segments: 2) {
+  .home-layout {
+    min-height: calc(100dvh - 28px);
+    max-width: none;
+    padding: 12px 16px;
+    grid-template-columns:
+      calc(env(viewport-segment-width 0 0) - 112px)
+      calc(env(viewport-segment-width 1 0) - 32px);
+    column-gap: calc(env(viewport-segment-left 1 0) - env(viewport-segment-right 0 0) + 16px);
+  }
+
+  .hero-column {
+    align-items: center;
+    text-align: center;
+    padding-left: 0;
+  }
+
+  .splash-text {
+    transform-origin: center center;
+  }
+
+  .landing-card {
+    width: min(100%, 540px);
+  }
+
+  .landing-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .landing-media-col {
+    padding: 14px 14px 0;
+  }
+
+  .landing-media {
+    aspect-ratio: auto;
+    height: auto;
+  }
+
+  .landing-media img {
+    max-height: 24vh;
+    height: auto;
+  }
+}
+
+/* Foldable Tabletop / Tent Posture (2 vertical segments): Hero on top half, Bento Card on bottom half */
+@media (vertical-viewport-segments: 2) {
+  .home-layout {
+    min-height: calc(100dvh - 20px);
+    grid-template-columns: 1fr;
+    grid-template-rows:
+      calc(env(viewport-segment-height 0 0) - 24px)
+      1fr;
+    row-gap: calc(env(viewport-segment-top 1 0) - env(viewport-segment-bottom 0 0) + 12px);
+  }
+
+  .hero-column {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding-left: 0;
+  }
+
+  .landing-card-grid {
+    grid-template-columns: 180px minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .landing-media-col {
+    display: flex;
+    padding: 12px 0 12px 12px;
+  }
+}
+
+/* =========================================================================
+   Material 2 Classic Home Overrides (:host-context(html.m2-theme))
+   ========================================================================= */
+:host-context(html.m2-theme) .home-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+:host-context(html.m2-theme) .hero-column {
+  align-items: center;
+  text-align: center;
+  padding-left: 0;
+}
+
+:host-context(html.m2-theme) .splash-text {
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  font-size: clamp(4.5rem, 11vw, 10rem);
+  font-weight: 100;
+  letter-spacing: 0;
+  line-height: 1.05;
+  transform: none !important;
+  text-shadow: none;
+  animation: none;
+}
+
+:host-context(html.m2-theme) .splash-pill {
+  margin: 8px 0 0;
+  padding: 0;
+  border-radius: 0 !important;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  font-size: clamp(1.25rem, 2.1vw, 2rem);
+  font-weight: 100;
+  letter-spacing: 0;
+  background-color: transparent;
+  color: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+  transform: none !important;
+  animation: none;
+}
+
+:host-context(html.m2-theme) .landing-card {
+  width: clamp(320px, 30vw, 440px);
+}
+
+:host-context(html.m2-theme) .landing-card-grid {
+  grid-template-columns: 1fr;
+}
+
+:host-context(html.m2-theme) .landing-media-col {
+  padding: 0;
+  display: block;
+}
+
+:host-context(html.m2-theme) .landing-media {
+  aspect-ratio: auto;
+  height: auto;
+}
+
+:host-context(html.m2-theme) .landing-media img {
+  max-height: 36vh;
+  height: auto;
+}
+
+:host-context(html.m2-theme) .landing-avatar {
+  width: 40px !important;
+  height: 40px !important;
+}
+
+:host-context(html.m2-theme) .landing-actions {
+  display: flex !important;
+  flex-wrap: wrap;
+}
+
+:host-context(html.m2-theme) .landing-btn {
   width: auto;
 }
 
-.spacer {
-  flex: 1 1 auto;
-}
+@media (max-width: 900px) {
+  :host-context(html.m2-theme) .home-layout {
+    grid-template-columns: 1fr;
+  }
 
-mat-card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  :host-context(html.m2-theme) .landing-card {
+    width: min(460px, 100%);
+  }
 }

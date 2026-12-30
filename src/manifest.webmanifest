@@ -1,0 +1,23 @@
+{
+  "name": "Duc Dao",
+  "short_name": "ducdao.io",
+  "description": "Duc Dao's personal website — projects, curriculum vitae, personal stories, and FAQ.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1114",
+  "theme_color": "#1a1114",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/images/ducdao.webp",
+      "sizes": "900x900",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}

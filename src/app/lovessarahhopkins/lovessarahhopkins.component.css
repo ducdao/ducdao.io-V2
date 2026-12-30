@@ -1,17 +1,13 @@
-.page-body {
-  height: 100%;
-  width: 100%;
+:host {
+  display: block;
+}
+
+.editorial-stack {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px clamp(14px, 3vw, 24px) 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
   box-sizing: border-box;
-  overflow-x: hidden;
-  overflow-y: auto;
-  padding-bottom: 64px;
-}
-
-.margin-desktop {
-  padding-left: 30%;
-  padding-right: 30%;
-}
-
-mat-card {
-  margin: 16px;
 }

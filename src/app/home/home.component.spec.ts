@@ -1,55 +1,90 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { of } from 'rxjs';
+import { TestBed } from '@angular/core/testing';
+import { Subject, of, throwError } from 'rxjs';
 
 import { Cards } from '../cards';
 import { CardsService } from '../cards.service';
 import { HomeComponent } from './home.component';
 
 describe('HomeComponent', () => {
-  let component: HomeComponent;
-  let fixture: ComponentFixture<HomeComponent>;
-
   const mockCard: Cards = {
-    title: 'Welcome',
-    subtitle: 'Intro',
-    content: '<p>Hello</p>',
-    imgSrc: '',
-    imgAlt: 'Welcome image'
+    title: 'Duc Dao',
+    subtitle: 'Software Engineer',
+    content: '<p>Greetings, friend!</p>',
+    imgSrc: 'assets/images/ducdao.webp',
+    imgAlt: 'Duc portrait',
+    tooltip: 'Taken in California',
+    buttons: [
+      { text: 'GITHUB', link: 'https://github.com/ducdao', color: '#913399' },
+      { text: 'YOUTUBE', link: 'https://youtube.com', color: 'red' }
+    ]
   };
 
-  beforeEach(async () => {
-    Object.defineProperty(window, 'matchMedia', {
-      writable: true,
-      value: (query: string) => ({
-        matches: query.includes('min-width'),
-        media: query,
-        onchange: null,
-        addListener: () => {},
-        removeListener: () => {},
-        addEventListener: () => {},
-        removeEventListener: () => {},
-        dispatchEvent: () => false
-      })
-    });
+  it('should show loading indicator until Firebase emits, then render hero, card, and buttons', async () => {
+    const subject = new Subject<Cards[]>();
 
     await TestBed.configureTestingModule({
       imports: [HomeComponent],
+      providers: [{ provide: CardsService, useValue: { getCards: () => subject.asObservable() } }]
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(HomeComponent);
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.loading()).toBe(true);
+    expect(fixture.nativeElement.querySelector('app-loading-indicator')).toBeTruthy();
+    expect(fixture.nativeElement.textContent).toContain('Hello!');
+    expect(fixture.nativeElement.textContent).toContain("The name's Duc.");
+
+    subject.next([mockCard]);
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.loading()).toBe(false);
+    expect(fixture.nativeElement.querySelector('app-loading-indicator')).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('Duc Dao');
+    expect(fixture.nativeElement.textContent).toContain('Software Engineer');
+
+    const buttons = fixture.nativeElement.querySelectorAll('a.m3-action-btn');
+    expect(buttons.length).toBe(2);
+    expect(buttons[0].getAttribute('rel')).toBe('noopener noreferrer');
+  });
+
+  it('should toggle expandable bio and photo caption cleanly', async () => {
+    await TestBed.configureTestingModule({
+      imports: [HomeComponent],
+      providers: [{ provide: CardsService, useValue: { getCards: () => of([mockCard]) } }]
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(HomeComponent);
+    fixture.detectChanges();
+    const cmp = fixture.componentInstance;
+
+    expect(cmp.bioExpanded()).toBe(false);
+    cmp.toggleBio();
+    fixture.detectChanges();
+    expect(cmp.bioExpanded()).toBe(true);
+
+    expect(cmp.captionOpen()).toBe(false);
+    expect(fixture.nativeElement.querySelector('.home-caption-chip')).toBeNull();
+    cmp.toggleCaption();
+    fixture.detectChanges();
+    expect(cmp.captionOpen()).toBe(true);
+    expect(fixture.nativeElement.querySelector('.home-caption-chip')?.textContent).toContain(
+      'Taken in California'
+    );
+  });
+
+  it('should stop loading gracefully if CardsService errors', async () => {
+    await TestBed.configureTestingModule({
+      imports: [HomeComponent],
       providers: [
-        {
-          provide: CardsService,
-          useValue: { getCards: () => of([mockCard]) }
-        }
+        { provide: CardsService, useValue: { getCards: () => throwError(() => new Error('Offline')) } }
       ]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(HomeComponent);
-    component = fixture.componentInstance;
+    const fixture = TestBed.createComponent(HomeComponent);
     fixture.detectChanges();
-  });
 
-  it('should be created, load the landing card, and render its title in the DOM', () => {
-    expect(component).toBeTruthy();
-    expect(component.cards()?.title).toBe('Welcome');
-    expect(fixture.nativeElement.textContent).toContain('Welcome');
+    expect(fixture.componentInstance.loading()).toBe(false);
+    expect(fixture.componentInstance.cards()).toBeUndefined();
   });
 });

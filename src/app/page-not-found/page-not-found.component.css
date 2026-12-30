@@ -1,12 +1,100 @@
-h1,h2 {
-  font-weight: 100;
-  color: white;
+@keyframes m3-gentle-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-1.5deg);
+  }
+}
+
+.not-found-shell {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.not-found-card {
+  text-align: center;
+  max-width: 520px;
+  width: 100%;
+  padding: 36px 28px;
+  border-radius: 28px;
+  background-color: color-mix(in srgb, var(--mat-sys-surface-container-high) 86%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid color-mix(in srgb, var(--mat-sys-outline-variant) 55%, transparent);
+  box-shadow: var(--mat-sys-level3);
+  animation: m3-card-enter 680ms var(--m3-spring-expressive) both;
+}
+
+h1 {
+  margin: 0;
+  font-family: 'Big Shoulders Display', 'Roboto Flex', sans-serif;
+  font-size: clamp(4.5rem, 12vw, 7rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 0.9;
+  color: var(--mat-sys-primary);
+}
+
+h2 {
+  margin: 10px 0 20px;
+  font-weight: 500;
+  color: var(--mat-sys-on-surface);
 }
 
 .chen {
-  text-align: center;
+  width: 100%;
+  height: 220px;
+  margin-bottom: 22px;
   background-image: url("sadchen.png");
-  background-size: fill;
+  background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
+  animation: m3-gentle-float 3.6s ease-in-out infinite;
+}
+
+.home-pill {
+  border-radius: 9999px !important;
+  transition:
+    border-radius 420ms var(--m3-spring-expressive),
+    transform 420ms var(--m3-spring-expressive),
+    box-shadow 240ms var(--m3-spring-effects);
+}
+
+.home-pill:hover {
+  border-radius: 14px !important;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: var(--mat-sys-level3);
+}
+
+.home-pill:active {
+  border-radius: 10px !important;
+  transform: scale(0.95);
+}
+
+:host-context(html.m2-theme) .not-found-card {
+  border-radius: 4px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  animation: none;
+}
+
+:host-context(html.m2-theme) h1,
+:host-context(html.m2-theme) h2 {
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  font-weight: 100;
+  color: #ffffff;
+}
+
+:host-context(html.m2-theme) .chen {
+  animation: none;
+}
+
+:host-context(html.m2-theme) .home-pill {
+  border-radius: 4px !important;
+  transform: none !important;
 }
