@@ -124,7 +124,7 @@ export class CardsService {
 
       return () => unsubscribe();
     }).pipe(
-      timeout(4500),
+      timeout({ first: 4500 }),
       catchError(() => this.loadOfflineFallback(page)),
       shareReplay({ bufferSize: 1, refCount: false })
     );

@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { Subject, catchError, of, timeout } from 'rxjs';
 import { Cards } from './cards';
 import { CardsService } from './cards.service';
 
@@ -116,5 +117,39 @@ describe('CardsService', () => {
 
     expect(second$).toBe(first$);
     expect(other$).not.toBe(first$);
+  });
+
+  it('should not fall back after initial live emission succeeds (first-only timeout)', async () => {
+    vi.useFakeTimers();
+    try {
+      const live$ = new Subject<Cards[]>();
+      const fallbackSpy = vi.fn(() => of<Cards[]>([]));
+      const emissions: Cards[][] = [];
+
+      const stream$ = live$.pipe(
+        timeout({ first: 4500 }),
+        catchError(fallbackSpy)
+      );
+
+      stream$.subscribe((cards) => emissions.push(cards));
+
+      live$.next([
+        {
+          title: 'Duc Dao',
+          subtitle: 'iOS Developer with a Pixel',
+          content: '<p>Live</p>',
+          imgSrc: '',
+          imgAlt: 'Duc'
+        }
+      ]);
+
+      await vi.advanceTimersByTimeAsync(10000);
+
+      expect(fallbackSpy).not.toHaveBeenCalled();
+      expect(emissions.length).toBe(1);
+      expect(emissions[0][0].subtitle).toBe('iOS Developer with a Pixel');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

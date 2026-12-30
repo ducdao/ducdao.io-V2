@@ -1,259 +1,34 @@
 {
-  "faq": {
-    "filipino ": {
-      "buttons": [
-        {
-          "color": "#FFEB3B",
-          "link": "http://citeseerx.ist.psu.edu/viewdoc/download;jsessionid=8FFF37DC3D181AFC526A523B50B264DB?doi=10.1.1.692.5124&rep=rep1&type=pdf",
-          "text": "ABV STRUGGLES"
-        },
-        {
-          "color": "white",
-          "link": "http://censusviewer.com/city/CA/Oxnard",
-          "text": "OXNARD CENSUS"
-        }
-      ],
-      "content": "<p>I'm an ABV (American Born Vietnamese).</p><p>A lot of people assume I'm Filipino because I look the part, especially in Oxnard, where the Asian population is majority Filipino.</p>",
-      "imgAlt": "Filipino Answer",
-      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/no.jpg?alt=media&token=59b6c98d-b444-42e5-a0ef-3fd5e0659434",
-      "order": 1,
-      "subtitle": "Ethnicity",
-      "title": "Are you Filipino?",
-      "tooltip": "Lawrence says I'm an honorary Filipino though. \ud83d\udc4d"
-    },
-    "hair": {
-      "buttons": [
-        {
-          "color": "#FFFFFF",
-          "link": "https://www.webmd.com/beauty/features/abcs-premature-graying#1",
-          "text": "GRAY HAIR"
-        }
-      ],
-      "content": "<p>Contrary to popular belief, gray hair is not caused by stress. That means my gray hair is probably purely because of my genetics. I bet it's from my mom's side.</p> ",
-      "imgAlt": "Hair Answer",
-      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/hair.jpg?alt=media&token=47ebc3ce-6876-4dad-99f4-bf255e9f287e",
-      "order": 0,
-      "subtitle": "Hair",
-      "title": "What do you have so much gray hair?",
-      "tooltip": "I usually just ignore my gray hair because I can't see it most of the time."
-    },
-    "name": {
-      "buttons": [
-        {
-          "color": "#3F84F9",
-          "link": "https://translate.google.com/#auto/vi/Duc",
-          "text": "GOOGLE TRANSLATE"
-        },
-        {
-          "color": "white",
-          "link": "https://www.behindthename.com/name/d22u63c",
-          "text": "DUC MEANING"
-        }
-      ],
-      "content": "<b>If you're Vietnamese or know the language:</b><p>You already know.</p><b>For everyone else:</b><p>Phonetically, it's \"Duh-kh.\" You can say it like \"duck\" and you'll be like 60% right. For the other 40%, listen to Google Translate on the Vietnamese side. She says it a little too fast but you'll get the gist of it.</p><p>Most non-Vietnamese people call me \"Duke\" though.",
-      "imgAlt": "Name Answer",
-      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/Duh-kh.jpg?alt=media&token=e4b60b8e-93e1-49ad-8c62-55a7fe2de983",
-      "order": 3,
-      "subtitle": "Name",
-      "title": "How do you say your name?",
-      "tooltip": "You can say it like \"duck.\""
-    },
-    "vietnamese": {
-      "content": "This is a byproduct of being an ABV. There are a lot of ABV's that have retained the mother tongue which is great. More power to you. But there are a lot of ABVs like myself that have unfortunately lost it. I use to fluently speak it before I went to preschool. As I learned English, I started to use it more and more and Vietnamese less and less. It snowballed from there.</p> <p>I want to change this though; I want to be able to fluently do all three one day.</p>",
-      "imgAlt": "Vietnamese Answer",
-      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/vietnamese.jpg?alt=media&token=6f8021d0-22d8-4f71-a4cc-2d8f50aa5ca4",
-      "order": 2,
-      "subtitle": "Language",
-      "title": "Can you speak/understand/write in Vietnamese?",
-      "tooltip": "Ya see what I did with the image?"
-    }
-  },
   "home": {
     "landingCard": {
       "buttons": [
+        {
+          "color": "orange",
+          "link": "https://hearthstone.gamepedia.com/Thrall",
+          "text": "GREETINGS, FRIEND"
+        },
+        {
+          "color": "#D32F2F",
+          "link": "https://www.haascnc.com/index.html",
+          "text": "HAAS AUTOMATION"
+        },
         {
           "color": "green",
           "link": "https://www.calpoly.edu/",
           "text": "CAL POLY"
         },
         {
-          "color": "orange",
-          "link": "https://hearthstone.gamepedia.com/Thrall",
-          "text": "GREETINGS, FRIEND!"
+          "color": "red",
+          "link": "https://www.youtube.com/channel/UC6vuldkDbzNKA3jDGNAj4Lw",
+          "text": "YOUTUBE"
         }
       ],
-      "content": "<p><i>Greetings, friend!</i></p> <p>My name is Duc Dao (\"Duke\") and I am an aspiring software engineer who attended California Polytechnic State University, San Luis Obispo majoring in Computer Science.</p> <p>My primary field of interest is mobile development but I have experience in web development, game development, and database management.</p>",
+      "content": "<p><i>Greetings, friend!</i></p> <p>My name is Duc Dao and I'm an iOS Developer at Haas Automation, Inc. who graduated from California Polytechnic State University, San Luis Obispo in 2017 majoring in Computer Science.</p> <p>My primary field of interest is mobile development (Android, iOS) but I have experience in web development (Angular, Flask), and database management (MySQL, PostgreSQL).</p> <p>During my free time, I like to play some sort of musical instrument (trumpet, drums), drive my Focus ST, and spend way too much time on YouTube.",
       "imgAlt": "Duc Dao",
       "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/ducdao.png?alt=media&token=38aa6b93-e238-4f33-a3a4-21c874bcf330",
-      "subtitle": "Prospective Software Engineer",
+      "subtitle": "iOS Developer with a Pixel",
       "title": "Duc Dao",
       "tooltip": "Dunken Dounts, Cleveland Hopkins International Airport 2014"
-    }
-  },
-  "personal": {
-    "cihs": {
-      "buttons": [
-        {
-          "color": "#3B5998",
-          "link": "https://www.facebook.com/cihsraiderband/",
-          "text": "RAIDER BAND"
-        },
-        {
-          "color": "#2196F3",
-          "link": "https://www.channelislandshigh.us/",
-          "text": "CIHS"
-        },
-        {
-          "color": "#FFEB3B",
-          "link": "https://en.wikipedia.org/wiki/Channel_Islands_High_School",
-          "text": "WIKIPEDIA"
-        }
-      ],
-      "content": "<p>I attended Channel Islands High School from 2008 to 2012. No, we did not take a ferry to go to school everyday.</p> <p>I was involved with band for all four years where I served as the drum major of the Raider Band from 2010 to 2012. As drum major, I led the band in rehearsals, football games, and parades such as the Ventura County Fair Parade, Oxnard Christmas Parade.</p>",
-      "imgAlt": "CIHS",
-      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/cihsbandvcparade2011.jpg?alt=media&token=5fc7a6c0-86e9-462f-acba-622adfa1769f",
-      "order": 5,
-      "subtitle": "Oxnard, CA",
-      "title": "Channel Islands High School",
-      "tooltip": "Leading the band in the 2011 Ventura County Fair Parade."
-    },
-    "cihsalumniband": {
-      "buttons": [
-        {
-          "color": "#0D47A1",
-          "link": "https://www.facebook.com/groups/369172406471904/",
-          "text": "ALUMNI BAND"
-        }
-      ],
-      "content": "<p>I'm the coordinator for the Channel Islands High School Alumni Band. After high school, there's not a lot of opportunities to be part of a pep/marching band for most people in Oxnard. I wanted to give alumni that opportunity to play again, like the good o' days.",
-      "imgAlt": "CIHS Alumni Band",
-      "imgSrc": "https://scontent-lax3-1.xx.fbcdn.net/v/t1.0-9/22853187_1658693684151566_7448188320168945993_n.jpg?oh=446c8450593285ff1b018bce7a36bbb1&oe=5A6F84AE",
-      "order": 6,
-      "subtitle": "Pep Band",
-      "title": "CIHS Alumni Band",
-      "tooltip": "Shout out to Frank for helping me pay for the shirts!"
-    },
-    "da": {
-      "buttons": [
-        {
-          "color": "#3B5998",
-          "link": "https://www.facebook.com/DisgruntledAvians/",
-          "text": "DISGRUNTLED AVIANS"
-        },
-        {
-          "color": "#F44336",
-          "link": "https://en.wikipedia.org/wiki/Angry_Birds",
-          "text": "ANGRY BIRDS"
-        }
-      ],
-      "content": "<p>I'm the trumpet player for the instrumental cover band,  Disgruntled Avians! Formed in 2011 by Julian Roque, Disgruntled  Avians aimed to bring his music arrangements to life. The Disgruntled  Avians name is a play on the video game franchise, Angry Birds.  Its theme song was the first piece Julian arranged.</p> <p>DA isn't active right now but a new project will be announced soon\u2122.</p>",
-      "imgAlt": "Disgruntled Avians",
-      "imgSrc": "https://scontent-lax3-1.xx.fbcdn.net/v/t1.0-9/281674_217938141585821_1152707_n.jpg?oh=b2e468daad8a26437705d7e4443e8cc9&oe=5A71BEFA",
-      "order": 4,
-      "subtitle": "Instrumental Cover Band",
-      "title": "Disgruntled Avians",
-      "tooltip": "Thank you Julian, for all that you've done for DA!"
-    },
-    "heroes": {
-      "buttons": [
-        {
-          "color": "#9C27B0",
-          "link": "https://us.battle.net/heroes/en/",
-          "text": "HEROES"
-        }
-      ],
-      "content": "<p> Heroes of the Storm is a multiplayer online battle arena video game  developed and published by Blizzard Entertainment. In Heroes of the  Storm, some of my favorite heroes to play are Abathur, Li Li,  Kael'thas, and Lunara. </p>  <p> In 2017, I was part of the Heroes of the Dorm team for Cal Poly, where  I mainly played wave clear (because I think that's really fun for some  reason). </p>",
-      "imgAlt": "Heroes of the Storm",
-      "imgSrc": "http://media.blizzard.com/heroes/images/icons/heroes-facebook-preview-bcon.jpg",
-      "order": 2,
-      "subtitle": "PC Gaming",
-      "title": "Heroes of the Storm",
-      "tooltip": "No Li Li. :("
-    },
-    "mustangband": {
-      "buttons": [
-        {
-          "color": "green",
-          "link": "https://mband.calpoly.edu/",
-          "text": "MUSTANG BAND"
-        }
-      ],
-      "content": "<p>I was part of the Cal Poly Mustang Band from Fall 2012 to Spring 2016. When I was looking for universities to apply to, having a marching band was part of my criteria. I always wanted to be part of an 200+ ensemble, do field shows (since my high school never did them), and continue doing what I loved to do: play my trumpet.</p>",
-      "imgAlt": "Mustang Band",
-      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/mustangband.jpg?alt=media&token=75fd559b-a183-43e7-a61e-2f90cb2ee020",
-      "order": 7,
-      "subtitle": "Mustang Band",
-      "title": "Pride of the Pacific",
-      "tooltip": "Pre-game performance for Cal Poly vs Portland State, 10/20/2012. Shout out to Ian Billings for the photo!"
-    },
-    "oxnard": {
-      "buttons": [
-        {
-          "color": "#F44336",
-          "link": "https://en.wikipedia.org/wiki/Oxnard,_California",
-          "text": "OXNARD"
-        },
-        {
-          "color": "#4CAF50",
-          "link": "https://en.wikipedia.org/wiki/Oxnard_Plain",
-          "text": "PLAIN"
-        }
-      ],
-      "content": "I grew up in Oxnard, located approximately 60 miles northwest of downtown Los Angeles and 35 miles southeast of Santa Barbara. Oxnard is known for being California's largest strawberry producer because of the Oxnard Plain.",
-      "imgAlt": "Oxnard Plain",
-      "imgSrc": "http://www.soarvc.org/wp-content/uploads/2014/09/Oxnard-image.jpg",
-      "order": 8,
-      "subtitle": "Hometown",
-      "title": "Oxnard, California",
-      "tooltip": "Strawberry fields in Oxnard Plain."
-    },
-    "pc": {
-      "buttons": [
-        {
-          "color": "white",
-          "link": "https://pcpartpicker.com/list/ZvBHRG",
-          "text": "SPECS"
-        }
-      ],
-      "content": "<p>Built my own PC during the summer of 2016. Had a lot of fun putting it together so I ended up helping some of my other friends out with their builds.</p>",
-      "imgAlt": "PC",
-      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/gpu.png?alt=media&token=42a283f4-6266-444e-9a4c-b6c83f4c5bc5",
-      "order": 3,
-      "subtitle": "PC Building",
-      "title": "Computers",
-      "tooltip": "I don't actually have the card that's shown here."
-    },
-    "sc": {
-      "buttons": [
-        {
-          "color": "deepskyblue",
-          "link": "http://us.battle.net/sc2/en/",
-          "text": "STARCRAFT"
-        }
-      ],
-      "content": "StarCraft II is a real-time strategy game developed and published by Blizzard  Entertainment. I'm a really rusty Diamond Terran. You can only  say \"daed gmae\" if you play StarCraft II. >_>",
-      "imgAlt": "StarCraft II",
-      "imgSrc": "https://bnetproduct-a.akamaihd.net//31/a0031372f617b683f02fe0ae163419ca-sc2-battlechest-product.jpg",
-      "order": 1,
-      "subtitle": "PC Gaming",
-      "title": "StarCraft II",
-      "tooltip": "This game is hard. :("
-    },
-    "vietnamese": {
-      "buttons": [
-        {
-          "color": "#FFEB3B",
-          "link": "https://en.wikipedia.org/wiki/Vietnam_War",
-          "text": "VIETNAM WAR"
-        }
-      ],
-      "content": "I'm a first generation Vietnamese American born in 1994. Both of my parents came over to California from Vietnam when they were young adults to escape a country ravaged by war and pursue the American Dream.",
-      "imgAlt": "Pho!",
-      "imgSrc": "http://www.simplyrecipes.com/wp-content/uploads/2017/02/2017-02-07-ChickenPho-14.jpg",
-      "order": 9,
-      "subtitle": "First Generation",
-      "title": "Vietnamese American",
-      "tooltip": "Pho!"
     }
   },
   "projects": {
@@ -308,6 +83,32 @@
       "subtitle": "Android Wear Beats-Per-Minute Detection",
       "title": "BPM Detector",
       "tooltip": "My first Android application!"
+    },
+    "Cadence": {
+      "buttons": [
+        {
+          "color": "#9C27B0",
+          "link": "https://github.com/ducdao/Cadence-Android",
+          "text": "SOURCE"
+        },
+        {
+          "color": "#3DDC84",
+          "link": "https://github.com/ducdao/Cadence-Android#app-tour",
+          "text": "APP TOUR"
+        },
+        {
+          "color": "#4285F4",
+          "link": "https://github.com/ducdao/Cadence-Android/blob/main/CHANGELOG.md",
+          "text": "CHANGELOG"
+        }
+      ],
+      "content": "<p>Cadence is an Android running music player built with Kotlin and Jetpack Compose (Material 3 Expressive) that keeps your playlist locked to your target running cadence (120–210 BPM).</p> <p>Import songs, Shorts, or full playlists directly from YouTube or local audio, detect tempo with multi-stage spectral flux BPM analysis and tap-tempo editing, and enjoy pitch-preserved half/double-time tempo locking across phones, tablets, foldables, and desktop layouts.</p> <p>Cadence was built with Google's Antigravity.</p>",
+      "imgAlt": "Cadence — Running Cadence Music Player banner",
+      "imgSrc": "https://raw.githubusercontent.com/ducdao/Cadence-Android/main/docs/screenshots/cadence-banner.png",
+      "order": 8,
+      "subtitle": "Android Running Cadence Music Player",
+      "title": "Cadence",
+      "tooltip": "Built with Kotlin 2.3 & Jetpack Compose Material 3 Expressive!"
     },
     "Dino": {
       "buttons": [
@@ -454,32 +255,410 @@
       "subtitle": "Personal Website",
       "title": "ducdao.io",
       "tooltip": "I always wanted to use Material Design!"
+    }
+  },
+  "personal": {
+    "cihs": {
+      "buttons": [
+        {
+          "color": "#3B5998",
+          "link": "https://www.facebook.com/cihsraiderband/",
+          "text": "RAIDER BAND"
+        },
+        {
+          "color": "#2196F3",
+          "link": "https://www.channelislandshigh.us/",
+          "text": "CIHS"
+        },
+        {
+          "color": "#FFEB3B",
+          "link": "https://en.wikipedia.org/wiki/Channel_Islands_High_School",
+          "text": "WIKIPEDIA"
+        }
+      ],
+      "content": "<p>I attended Channel Islands High School from 2008 to 2012. No, we did not take a ferry to go to school everyday.</p> <p>I was involved with band for all four years where I served as the drum major of the Raider Band from 2010 to 2012. As drum major, I led the band in rehearsals, football games, and parades such as the Ventura County Fair Parade, Oxnard Christmas Parade.</p>",
+      "imgAlt": "CIHS",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/cihsbandvcparade2011.jpg?alt=media&token=5fc7a6c0-86e9-462f-acba-622adfa1769f",
+      "order": 5,
+      "subtitle": "Oxnard, CA",
+      "title": "Channel Islands High School",
+      "tooltip": "Leading the band in the 2011 Ventura County Fair Parade."
     },
-    "Cadence": {
+    "cihsalumniband": {
+      "buttons": [
+        {
+          "color": "#0D47A1",
+          "link": "https://www.facebook.com/groups/369172406471904/",
+          "text": "ALUMNI BAND"
+        }
+      ],
+      "content": "<p>I'm the coordinator for the Channel Islands High School Alumni Band. After high school, there's not a lot of opportunities to be part of a pep/marching band for most people in Oxnard. I wanted to give alumni that opportunity to play again, like the good o' days.",
+      "imgAlt": "CIHS Alumni Band",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/2017cihsalumniband.jpg?alt=media&token=b63ebbaa-1922-4f0a-9e6f-2e5878b2bc17",
+      "order": 6,
+      "subtitle": "Pep Band",
+      "title": "CIHS Alumni Band",
+      "tooltip": "Shout out to Frank for helping me pay for the shirts!"
+    },
+    "da": {
+      "buttons": [
+        {
+          "color": "#3B5998",
+          "link": "https://www.facebook.com/DisgruntledAvians/",
+          "text": "DISGRUNTLED AVIANS"
+        },
+        {
+          "color": "#F44336",
+          "link": "https://en.wikipedia.org/wiki/Angry_Birds",
+          "text": "ANGRY BIRDS"
+        }
+      ],
+      "content": "<p>I'm the trumpet player for the instrumental cover band,  Disgruntled Avians! Formed in 2011 by Julian Roque, Disgruntled  Avians aimed to bring his music arrangements to life. The Disgruntled  Avians name is a play on the video game franchise, Angry Birds.  Its theme song was the first piece Julian arranged.</p> <p>DA isn't active right now but a new project will be announced soon™.</p>",
+      "imgAlt": "Disgruntled Avians",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/da.jpg?alt=media&token=c9ac6ac7-3c48-4e29-82b9-11e233443e3b",
+      "order": 4,
+      "subtitle": "Instrumental Cover Band",
+      "title": "Disgruntled Avians",
+      "tooltip": "Thank you Julian, for all that you've done for DA!"
+    },
+    "heroes": {
       "buttons": [
         {
           "color": "#9C27B0",
-          "link": "https://github.com/ducdao/Cadence-Android",
-          "text": "SOURCE"
-        },
-        {
-          "color": "#3DDC84",
-          "link": "https://github.com/ducdao/Cadence-Android#app-tour",
-          "text": "APP TOUR"
-        },
-        {
-          "color": "#4285F4",
-          "link": "https://github.com/ducdao/Cadence-Android/blob/main/CHANGELOG.md",
-          "text": "CHANGELOG"
+          "link": "https://us.battle.net/heroes/en/",
+          "text": "HEROES"
         }
       ],
-      "content": "<p>Cadence is an Android running music player built with Kotlin and Jetpack Compose (Material 3 Expressive) that keeps your playlist locked to your target running cadence (120\u2013210 BPM).</p> <p>Import songs, Shorts, or full playlists directly from YouTube or local audio, detect tempo with multi-stage spectral flux BPM analysis and tap-tempo editing, and enjoy pitch-preserved half/double-time tempo locking across phones, tablets, foldables, and desktop layouts.</p> <p>Cadence was built with Google's Antigravity.</p>",
-      "imgAlt": "Cadence \u2014 Running Cadence Music Player banner",
-      "imgSrc": "https://raw.githubusercontent.com/ducdao/Cadence-Android/main/docs/screenshots/cadence-banner.png",
+      "content": "<p> Heroes of the Storm is a multiplayer online battle arena video game  developed and published by Blizzard Entertainment. In Heroes of the  Storm, some of my favorite heroes to play are Abathur, Li Li,  Kael'thas, and Lunara. </p>  <p> In 2017, I was part of the Heroes of the Dorm team for Cal Poly, where  I mainly played wave clear (because I think that's really fun for some  reason). </p>",
+      "imgAlt": "Heroes of the Storm",
+      "imgSrc": "http://media.blizzard.com/heroes/images/icons/heroes-facebook-preview-bcon.jpg",
+      "order": 2,
+      "subtitle": "PC Gaming",
+      "title": "Heroes of the Storm",
+      "tooltip": "No Li Li. :("
+    },
+    "mustangband": {
+      "buttons": [
+        {
+          "color": "green",
+          "link": "https://mband.calpoly.edu/",
+          "text": "MUSTANG BAND"
+        }
+      ],
+      "content": "<p>I was part of the Cal Poly Mustang Band from Fall 2012 to Spring 2016. When I was looking for universities to apply to, having a marching band was part of my criteria. I always wanted to be part of an 200+ ensemble, do field shows (since my high school never did them), and continue doing what I loved to do: play my trumpet.</p>",
+      "imgAlt": "Mustang Band",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/mustangband.jpg?alt=media&token=75fd559b-a183-43e7-a61e-2f90cb2ee020",
+      "order": 7,
+      "subtitle": "Mustang Band",
+      "title": "Pride of the Pacific",
+      "tooltip": "Pre-game performance for Cal Poly vs Portland State, 10/20/2012. Shout out to Ian Billings for the photo!"
+    },
+    "oxnard": {
+      "buttons": [
+        {
+          "color": "#F44336",
+          "link": "https://en.wikipedia.org/wiki/Oxnard,_California",
+          "text": "OXNARD"
+        },
+        {
+          "color": "#4CAF50",
+          "link": "https://en.wikipedia.org/wiki/Oxnard_Plain",
+          "text": "PLAIN"
+        }
+      ],
+      "content": "I grew up in Oxnard, located approximately 60 miles northwest of downtown Los Angeles and 35 miles southeast of Santa Barbara. Oxnard is known for being California's largest strawberry producer because of the Oxnard Plain.",
+      "imgAlt": "Oxnard Plain",
+      "imgSrc": "http://www.soarvc.org/wp-content/uploads/2014/09/Oxnard-image.jpg",
       "order": 8,
-      "subtitle": "Android Running Cadence Music Player",
-      "title": "Cadence",
-      "tooltip": "Built with Kotlin 2.3 & Jetpack Compose Material 3 Expressive!"
+      "subtitle": "Hometown",
+      "title": "Oxnard, California",
+      "tooltip": "Strawberry fields in Oxnard Plain."
+    },
+    "pc": {
+      "buttons": [
+        {
+          "color": "white",
+          "link": "https://pcpartpicker.com/list/kV9N4q",
+          "text": "SPECS"
+        }
+      ],
+      "content": "<p>Built my own PC during the summer of 2016. Had a lot of fun putting it together so I ended up helping some of my other friends out with their builds.</p> <p>In 2018, I upgraded switched to AMD and have a Ryzen build now. :)</p>",
+      "imgAlt": "PC",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/gpu.png?alt=media&token=42a283f4-6266-444e-9a4c-b6c83f4c5bc5",
+      "order": 3,
+      "subtitle": "PC Building",
+      "title": "Computers",
+      "tooltip": "I don't actually have the card that's shown here."
+    },
+    "sc": {
+      "buttons": [
+        {
+          "color": "deepskyblue",
+          "link": "http://us.battle.net/sc2/en/",
+          "text": "STARCRAFT"
+        }
+      ],
+      "content": "StarCraft II is a real-time strategy game developed and published by Blizzard  Entertainment. I'm a really rusty Diamond Terran. You can only  say \"daed gmae\" if you play StarCraft II. >_>",
+      "imgAlt": "StarCraft II",
+      "imgSrc": "https://bnetproduct-a.akamaihd.net//31/a0031372f617b683f02fe0ae163419ca-sc2-battlechest-product.jpg",
+      "order": 1,
+      "subtitle": "PC Gaming",
+      "title": "StarCraft II",
+      "tooltip": "This game is hard. :("
+    },
+    "vietnamese": {
+      "buttons": [
+        {
+          "color": "#FFEB3B",
+          "link": "https://en.wikipedia.org/wiki/Vietnam_War",
+          "text": "VIETNAM WAR"
+        }
+      ],
+      "content": "I'm a second generation Vietnamese American born in 1994. Both of my parents came over to California from Vietnam when they were young adults to escape a country ravaged by war and pursue the American Dream.",
+      "imgAlt": "Pho!",
+      "imgSrc": "https://assets.bonappetit.com/photos/601185e9e0a941bb1291e9e2/4:3/w_1648,h_1236,c_limit/GoLive-Beef-Pho.jpg",
+      "order": 9,
+      "subtitle": "First Generation",
+      "title": "Vietnamese American",
+      "tooltip": "Pho!"
+    }
+  },
+  "faq": {
+    "filipino ": {
+      "buttons": [
+        {
+          "color": "#FFEB3B",
+          "link": "http://citeseerx.ist.psu.edu/viewdoc/download;jsessionid=8FFF37DC3D181AFC526A523B50B264DB?doi=10.1.1.692.5124&rep=rep1&type=pdf",
+          "text": "ABV STRUGGLES"
+        },
+        {
+          "color": "white",
+          "link": "http://censusviewer.com/city/CA/Oxnard",
+          "text": "OXNARD CENSUS"
+        }
+      ],
+      "content": "<p>I'm an ABV (American Born Vietnamese).</p><p>A lot of people assume I'm Filipino because I look the part, especially in Oxnard, where the Asian population is majority Filipino.</p>",
+      "imgAlt": "Filipino Answer",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/no.jpg?alt=media&token=59b6c98d-b444-42e5-a0ef-3fd5e0659434",
+      "order": 2,
+      "subtitle": "Ethnicity",
+      "title": "Are you Filipino?",
+      "tooltip": "Lawrence says I'm an honorary Filipino though. 👍"
+    },
+    "hair": {
+      "buttons": [
+        {
+          "color": "#FFFFFF",
+          "link": "https://www.webmd.com/beauty/features/abcs-premature-graying#1",
+          "text": "GRAY HAIR"
+        }
+      ],
+      "content": "<p>Contrary to popular belief, gray hair is not caused by stress. That means my gray hair is probably purely because of my genetics. I bet it's from my mom's side.</p> ",
+      "imgAlt": "Hair Answer",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/hair.jpg?alt=media&token=47ebc3ce-6876-4dad-99f4-bf255e9f287e",
+      "order": 1,
+      "subtitle": "Hair",
+      "title": "What do you have so much gray hair?",
+      "tooltip": "I usually just ignore my gray hair because I can't see it most of the time."
+    },
+    "name": {
+      "buttons": [
+        {
+          "color": "#3F84F9",
+          "link": "https://translate.google.com/#auto/vi/Duc",
+          "text": "GOOGLE TRANSLATE"
+        },
+        {
+          "color": "white",
+          "link": "https://www.behindthename.com/name/d22u63c",
+          "text": "DUC MEANING"
+        }
+      ],
+      "content": "<b>If you're Vietnamese or know the language:</b><p>You already know.</p><b>For everyone else:</b><p>Phonetically, it's \"Duh-kh.\" You can say it like \"duck\" and you'll be like 60% right. For the other 40%, listen to Google Translate on the Vietnamese side. She says it a little too fast but you'll get the gist of it.</p><p>Most non-Vietnamese people call me \"Duke\" though.",
+      "imgAlt": "Name Answer",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/Duh-kh.jpg?alt=media&token=e4b60b8e-93e1-49ad-8c62-55a7fe2de983",
+      "order": 4,
+      "subtitle": "Name",
+      "title": "How do you say your name?",
+      "tooltip": "You can say it like \"duck.\""
+    },
+    "razerPhone": {
+      "buttons": [
+        {
+          "color": "#47e00b",
+          "link": "https://www.razer.com/mobile/razer-phone",
+          "text": "RAZER PHONE"
+        }
+      ],
+      "content": "<p>I don't even game on this phone.</p> <p>I only got it for the 120 Hz refresh rate and 4000 mAH battery. It's so good! :)</p>",
+      "imgAlt": "Razer Phone",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/razer.jpeg?alt=media&token=75ae0c74-43f1-47f7-93e2-c72a4986450a",
+      "order": 0,
+      "subtitle": "Tech",
+      "title": "What phone do you have?"
+    },
+    "vietnamese": {
+      "content": "This is a byproduct of being an ABV. There are a lot of ABV's that have retained the mother tongue which is great. More power to you. But there are a lot of ABVs like myself that have unfortunately lost it. I use to fluently speak it before I went to preschool. As I learned English, I started to use it more and more and Vietnamese less and less. It snowballed from there.</p> <p>I want to change this though; I want to be able to fluently do all three one day.</p>",
+      "imgAlt": "Vietnamese Answer",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/vietnamese.jpg?alt=media&token=6f8021d0-22d8-4f71-a4cc-2d8f50aa5ca4",
+      "order": 3,
+      "subtitle": "Language",
+      "title": "Can you speak/understand/write in Vietnamese?",
+      "tooltip": "Ya see what I did with the image?"
+    }
+  },
+  "lovessarahhopkins": {
+    "2018718": {
+      "buttons": [
+        {
+          "color": "#BF2A4A",
+          "link": "https://www.setlist.fm/setlist/foster-the-people/2018/the-forum-inglewood-ca-23eb807f.html",
+          "text": "FTP SETLIST"
+        },
+        {
+          "color": "#DF531E",
+          "link": "https://www.setlist.fm/setlist/paramore/2018/the-forum-inglewood-ca-3beb8078.html",
+          "text": "PARAMORE SETLIST"
+        }
+      ],
+      "content": "<p>Our first outing together!</p>",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/2018718.jpeg?alt=media&token=e6602c70-3320-4c1b-a497-79168bdb4424",
+      "order": 1,
+      "subtitle": "July 18, 2018",
+      "title": "Foster the People & Paramore Concert",
+      "tooltip": "Thank you for coming, Sarah. :)"
+    },
+    "2018727": {
+      "buttons": [
+        {
+          "text": "HOME ALONE"
+        }
+      ],
+      "content": "<p>Pictures! This was when I found out you were a really picky eater. :o</p>",
+      "imgAlt": "Home Alone",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/2018727.jpg?alt=media&token=e23e8cf4-34e5-40e0-965f-618e948508a6",
+      "order": 2,
+      "subtitle": "July 27, 2018",
+      "title": "Pacific Pictures, Fries, & Home Alone"
+    },
+    "2018731": {
+      "content": "Scary!",
+      "imgAlt": "Hereditary",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/cute-otter-pic-12.jpg?alt=media&token=fd0d4c7d-39fc-4426-898e-01ece293a607",
+      "order": 3,
+      "subtitle": "July 31, 2018",
+      "title": "Five Guys & Hereditary"
+    },
+    "2018804": {
+      "content": "<p>Where I told you I liked you 70%, lol.</p>",
+      "imgAlt": "Touch Base",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/cute-otter-pic-12.jpg?alt=media&token=fd0d4c7d-39fc-4426-898e-01ece293a607",
+      "order": 4,
+      "subtitle": "August 4, 2018",
+      "title": "Touching Base"
+    },
+    "2018807": {
+      "content": "<p>Where we first held hands.</p>",
+      "imgAlt": "Mr. Rogers",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/cute-otter-pic-12.jpg?alt=media&token=fd0d4c7d-39fc-4426-898e-01ece293a607",
+      "order": 5,
+      "subtitle": "August 7, 2018",
+      "title": "Pho Saigon & Won't You Be My Neighbor"
+    },
+    "2018810": {
+      "content": "<p>The picture in the frame. :)</p>",
+      "imgAlt": "VC Fair",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/2018810.jpg?alt=media&token=7c015f6d-3b99-4b57-a98d-438ac1dbbf01",
+      "order": 6,
+      "subtitle": "August 10, 2018",
+      "title": "VC Fair"
+    },
+    "2018814": {
+      "content": "<p>First kiss! :*</p>",
+      "imgAlt": "Avengers",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/2018814.png?alt=media&token=0fa3dd99-44a3-4439-8aba-4aa73e35a474",
+      "order": 7,
+      "subtitle": "August 14, 2018",
+      "title": "Urban Cafe & Avengers Infinity War"
+    },
+    "2018818": {
+      "content": "<p>The start of the LDR!</p><p>We started of the day by going to Steak and Hoagies and I loved the atmosphere of the place. Small business, cozy, and good food. :) After, we went to the Oxnard Beach Park and walked around to burn off the food we had. I wanted to rent out one of those bikes but after searching for a good while, we couldn't find it. :( During the walk, we ran into Kassy and Brian! That was a very big coincidence. They only had a few days left in Oxnard before heading to Chicago so it was nice seeing them. :)</p><p>After walking around some more, we got Jamba Juice and just sat in the car, wondering what to do. We ended up hanging around the Ventura Harbor and it's a cool little place. :) I'm not there very often so it was nice checking the place out with you. :) After walking around, we sat on some rocks to watch the sunset while answering questions.</p><p>For dinner, we went to Maria's over at The Collection it was really good, just expensive considering what we got. :/ We watched Crazy Rich Asians as the last thing we did and that was a cool movie to see since we don't see a lot of movies with predominantly Asian actors.</p>",
+      "imgAlt": "Start of LDR",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/2018818.jpg?alt=media&token=054a1c28-52d7-4b7a-9cb9-246de969ffe0",
+      "order": 8,
+      "subtitle": "August 18, 2018",
+      "title": "Steak & Hoagies, Oxnard Beach Park, Ventura Harbor, Maria's, Crazy Rich Asians & Start of LDR"
+    },
+    "2018831": {
+      "content": "<p>My first visit at Pacific! 'Why are you running?' LOL, I will never forget that. :D <3 We stayed at the La Quinta Inn and we had iHop when I got there at since it was right next to the hotel.</p><p>After, we watched Hush which was very scary in a realistic sort of way. This was our first night (literally) sleeping together and holy crap, I'm a breathing furnace! D: It got so hot under the sheets but the room was ice cold because of the A/C, so the room temperature felt very conflicting. :/</p><p>For lunch on Saturday, we went to the Spaghetti Factory, which was also close to the hotel, and it was pretty good. The Italian soda was interesting, and I got a free glass cup! Wooooo! After lunch, we binged through the first season of Stranger Things. I may have fell asleep a few times. *square smile*</p><p>We also watched Heathers which was weird because it seem like he was killing people for the lawls. *eye emoji*</p>",
+      "imgAlt": "First Visit",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/2018831.jpg?alt=media&token=859d6f2b-45f9-4b78-8f13-bd309a11e953",
+      "order": 9,
+      "subtitle": "August 31, 2018 - September 3, 2018",
+      "title": "iHop, Hush, First Night Literally Sleeping, Spaghetti Factory, Stranger Things S1, Heathers - 1st Visit"
+    },
+    "2018928": {
+      "content": "<p>This might be my favorite visit! This was the first time we stayed at an Airbnb. Was a little anxious about the Airbnb being good or not but it turned out well and it's such a great value! :D</p><p>We went to Soondubu for the first time together and it was good! This was the first time I had Korean food outside of Gen and I enjoyed it a lot. :)</p><p>After, we napped (of course) after one episode of Stranger Things (season 2) and went to the symphonic concert! What a cool concert! Never been to one where it so string heavy so it was a nice band composition.</p><p>Next, we went to Safeway, did some late night grocery shopping and cooked dinner together for the first time! Yay! :D <3 Took a long time to cook and I had to eat A LOT but I still had a lot of fun. Good job team~ :D</p><p>This was also where we said 'I love you' for the first time. It was when we were heading to sleep and I was sh00k when you said it since it was dark, but it was a good sh00k. :D I love you, Sarah!</p>",
+      "imgAlt": "Second Visit",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/2018928.jpg?alt=media&token=a6dfc335-7c7b-4b17-8a87-5f78ac1536aa",
+      "order": 10,
+      "subtitle": "September 28 - 30, 2018",
+      "title": "Airbnb, Korean Food, Thrifting, Symphonic Concert, Dinner, I <3 You, Nap (Airbnb, Dorm) - 2nd Visit"
+    },
+    "2019118": {
+      "buttons": [
+        {
+          "color": "#01579B",
+          "link": "https://en.wikipedia.org/wiki/Bird_Box_(film)",
+          "text": "BIRD BOX"
+        }
+      ],
+      "content": "<p>The first visit of the year, and our 5 months together! 👀</p><p>We stayed at Jose/Madisen's second house and we actually got to meet them! Woooooo, finally, after 3 visits!</p><p>On Saturday, we went to Soondubu again and it was lit! :) I got bulgogi and you got some soup. We probably got the same thing as the first time as the first.</p><p>After, I was craving ice cream. Luckily, there was an Basket-Robbins down the street! 🍨 I got an ice cream sandwich (chocolate chip cookie, mint ice cream) and you cup of a mix of something. 😮 I forgot. D:</p><p>We headed back to the Airbnb and watched Bird Box. What an interesting premise! It was cool how mysterious the 'creature' was since we had to use our imagination on what it looked like. We took like a 2 or 3 hour nap and you didn't feel very well, so you stayed in bed while I went to Denny's to get dinner.</p><p>On Sunday, we wanted to go to Blaze for dinner but it was closed because the cash registers weren't working. D: We decided to walk around the mall in hopes of Blaze reopening. We went to JC Penny and I got to try out women's pant! The pants weren't that bad. They felt like what I normally wore, just with really small pockets. Booooo. Blaze was still closed when were done with JC Penny. Still wanted pizza and we found Mike Mountain's. :) They had really good pizza! Really loved the crust.</p>",
+      "imgAlt": "Seventh Visit",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/2019118.jpg?alt=media&token=69baa8af-6277-465d-8bda-1ae800e93f4b",
+      "order": 15,
+      "subtitle": "January 18 - 20, 2019",
+      "title": "Soondubu, Basket-Robbins, American Legion Park, Bird Box, Denny's, Mountain Mike's Pizza - 7th Visit"
+    },
+    "20181026": {
+      "content": "<p>I remember we had a pretty good conversation at Denny's. I remember this was when we talked about double dates in-depth. We had a lot of other good talking points during our lunch but I don't remember what they were. *square smile* We went thifting again at that place in downtown and I remember half the time was spent looking at books. :) You got a book about what moms say (I think) and can confirm, lots of mom quotes. :D</p><p>We also watched Hereditary again and it was cool picking up all the smaller details that we missed the first time around. It was just as scary. *eye emoji*</p><p>This was the first time we had a MOT and it was out of the blue and really fire, lol. <3 :D</p><p>This was the only visit where we did the recap via video! :o That's on the Google Photos. We look crispy. :)</p>",
+      "imgAlt": "Third Visit",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/20181026.JPG?alt=media&token=aa201cd1-80d1-4756-a2ec-0656ba70794a",
+      "order": 11,
+      "subtitle": "October 26 - 28, 2018",
+      "title": "Denny's, Thrifting, Hereditary, MOT - 3rd Visit"
+    },
+    "20181110": {
+      "content": "<p>This was a pretty short visit because I went to Cal Poly's homecoming. It was a lot of fun but the moment the football game ended, I peaced out of there so fast, lol.</p><p>Thank you Sarah, for the pizza when I arrived. <3 We stayed in the other room in our usual first house. This was the visit where the MOT really ramped up. :)</p>",
+      "imgAlt": "Fourth Visit",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/20181110.JPG?alt=media&token=afb7cd58-f158-4cf8-909c-fdc3136af213",
+      "order": 12,
+      "subtitle": "November 10 - 11, 2018",
+      "title": "Pep Band Shirts, Pizza - 4th Visit"
+    },
+    "20181221": {
+      "content": "<p>The first visit in Oxnard and our visit Christmas together! :o It's weird being in Oxnard and staying at an Airbnb. *eye emoji*</p><p>I forgot what I was doing but I was so shook when you got to my house so fast. You also got to meet Kevin. Very cool that he's cool with our relationship. :)</p><p>Sorry we had to leave the Port Hueneme Airbnb out of the blue. :/ At least we got to walk Ginger for like an hour and a half, lol. She was a good sport about it. ^_^</p><p>We finally finished season 2 of Stranger Things! It was funny because I think the day of or the day after, they announced season 3! Good timing. :)</p><p>After Stranger Things, we went across the street to check out an open house with paletas in our hands. :D I think the real estate agent knew we were kind of messing around so after some talk about $ for the house and Oxnard, he indirectly dismissed us kinda quick, lol.</p><p>Thanks for paying for the Airbnb, otter. <3 That was hands down the best place we've been to. :) It was very...memorable. ;) Was nice to be back in our spot at the park~ <3</p>",
+      "imgAlt": "Fifth Visit",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/20181221.JPG?alt=media&token=d691f4d6-17ce-49e2-8efb-c314cc5ca273",
+      "order": 13,
+      "subtitle": "December 21 - 23, 2018",
+      "title": "Poke Luau, Port Hueneme, Walking Ginger, Stranger Things, Open House, Tacos Mi Pueblo, Master, Inception, Santa Clara, Hueneme Beach, Golf N' Stuff, Spider-Man: Into the Spider-Verse, Blaze - 5th Visit"
+    },
+    "20181229": {
+      "buttons": [
+        {
+          "color": "#FFFFFF",
+          "link": "https://catanacomics.com/",
+          "text": "CATANA COMICS"
+        }
+      ],
+      "content": "<p>This was definitely our longest visit so far! T H R E E H O U R W A I T T O G E T T O S I X F L A G S. At least I was stuck in traffic with you. ^_^ I remember we were really quiet for like the first 1.5 hours but our conversation picked up after. :) We got one of the last parking spots for the day. #Bless</p><p>We weren't at Six Flags for that long. Maybe for like 4 or 5 hours. We rode Jet Stream, Gold Rush, Viper, and the rotating swings. A good throw back to VC Fair. <3 The last thing we did at Six Flags was get 4 churros and they were soooo good. I definitely didn't help with your churro 'addiction'?, LOL.</p><p>After Six Flags, we went to Chi Chi's and they were out of chicken or something, so I ordered like 4 different things and the waiter kept saying that they were out of what I was ordering. D: The dude was real cool about it though. Ended up getting some beef sandwich. Also, GG on the bowling. :D</p>",
+      "imgAlt": "Sixth Visit",
+      "imgSrc": "https://firebasestorage.googleapis.com/v0/b/ducdaoio-cb867.appspot.com/o/20181229.png?alt=media&token=98afafae-5d2f-49f2-919b-f148b8cdc05e",
+      "order": 14,
+      "subtitle": "December 29, 2018 - January 1, 2019",
+      "title": "Six Flags, Chi Chi's, Mall, Stranger Things, Otto's Diner, Ice Skating, Arcade, Bowling, Chi Chi's, Froyo - 6th Visit",
+      "tooltip": "When we got our Catana Comics calendars ^_^"
     }
   }
 }
