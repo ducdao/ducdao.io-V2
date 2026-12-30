@@ -50,18 +50,7 @@
           </p>
 
           <mat-card-content class="landing-content">
-            <div class="bio-text" [class.bio-clamped]="!bioExpanded()" [innerHTML]="card.content"></div>
-            <button
-              matButton="text"
-              type="button"
-              class="bio-toggle-btn"
-              [attr.aria-expanded]="bioExpanded()"
-              (click)="toggleBio()">
-              <span>{{ bioExpanded() ? 'Show less' : 'Read more' }}</span>
-              <span class="material-symbols-rounded bio-toggle-icon" aria-hidden="true">
-                {{ bioExpanded() ? 'expand_less' : 'expand_more' }}
-              </span>
-            </button>
+            <div class="bio-text" [innerHTML]="card.content"></div>
           </mat-card-content>
 
           <mat-card-actions class="m3-button-group landing-actions" *ngIf="card.buttons?.length">

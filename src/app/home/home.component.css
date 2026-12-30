@@ -166,19 +166,6 @@
   line-height: 1.48;
 }
 
-.bio-toggle-btn {
-  display: none;
-  margin-top: 4px;
-  padding: 0 10px !important;
-  height: 32px !important;
-  font-size: 0.82rem !important;
-}
-
-.bio-toggle-icon {
-  font-size: 18px;
-  vertical-align: middle;
-}
-
 .landing-actions {
   padding: 10px 20px 18px !important;
   gap: 6px !important;
@@ -293,18 +280,6 @@
     padding: 4px 16px 4px !important;
     font-size: 0.85rem;
     line-height: 1.42;
-  }
-
-  /* Clamp bio to 4 lines on mobile by default so the entire screen fits with zero scroll */
-  .bio-text.bio-clamped {
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .bio-toggle-btn {
-    display: inline-flex;
   }
 
   /* Tidy 2x2 pill grid for the 4 action buttons */

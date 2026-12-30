@@ -8,7 +8,15 @@ describe('AppComponent', () => {
   beforeEach(async () => {
     localStorage.removeItem('ducdao-theme');
     localStorage.removeItem('ducdao-design-system');
-    document.documentElement.classList.remove('light-theme', 'm2-theme');
+    localStorage.removeItem('ducdao-font-size');
+    document.documentElement.classList.remove(
+      'light-theme',
+      'm2-theme',
+      'font-size-xs',
+      'font-size-sm',
+      'font-size-lg',
+      'font-size-xl'
+    );
 
     await TestBed.configureTestingModule({
       imports: [AppComponent],
@@ -19,7 +27,15 @@ describe('AppComponent', () => {
   afterEach(() => {
     localStorage.removeItem('ducdao-theme');
     localStorage.removeItem('ducdao-design-system');
-    document.documentElement.classList.remove('light-theme', 'm2-theme');
+    localStorage.removeItem('ducdao-font-size');
+    document.documentElement.classList.remove(
+      'light-theme',
+      'm2-theme',
+      'font-size-xs',
+      'font-size-sm',
+      'font-size-lg',
+      'font-size-xl'
+    );
   });
 
   it('should create the app', () => {
@@ -143,5 +159,48 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     expect(fixture.componentInstance.isM2Theme()).toBe(true);
     expect(document.documentElement.classList.contains('m2-theme')).toBe(true);
+  });
+
+  it('should default to Normal font size and cycle cleanly through all 5 font sizes', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const app = fixture.componentInstance;
+
+    const btn = fixture.nativeElement.querySelector('button.font-size-toggle-btn') as HTMLButtonElement;
+    expect(btn).toBeTruthy();
+    expect(app.currentFontSize().id).toBe('normal');
+    expect(btn.textContent?.trim()).toBe('Aa');
+
+    // Normal -> Large -> Extra Large -> Extra Small -> Small -> Normal
+    const expected: Array<{ id: string; shortLabel: string; className: string | null }> = [
+      { id: 'lg', shortLabel: 'A+', className: 'font-size-lg' },
+      { id: 'xl', shortLabel: 'A++', className: 'font-size-xl' },
+      { id: 'xs', shortLabel: 'A--', className: 'font-size-xs' },
+      { id: 'sm', shortLabel: 'A-', className: 'font-size-sm' },
+      { id: 'normal', shortLabel: 'Aa', className: null }
+    ];
+
+    for (const step of expected) {
+      app.cycleFontSize();
+      fixture.detectChanges();
+      expect(app.currentFontSize().id).toBe(step.id);
+      expect(btn.textContent?.trim()).toBe(step.shortLabel);
+      expect(localStorage.getItem('ducdao-font-size')).toBe(step.id);
+      if (step.className) {
+        expect(document.documentElement.classList.contains(step.className)).toBe(true);
+      } else {
+        expect(document.documentElement.classList.contains('font-size-xs')).toBe(false);
+        expect(document.documentElement.classList.contains('font-size-sm')).toBe(false);
+        expect(document.documentElement.classList.contains('font-size-lg')).toBe(false);
+        expect(document.documentElement.classList.contains('font-size-xl')).toBe(false);
+      }
+    }
+  });
+
+  it('should restore saved font size preference from localStorage on startup', () => {
+    localStorage.setItem('ducdao-font-size', 'xl');
+    const fixture = TestBed.createComponent(AppComponent);
+    expect(fixture.componentInstance.currentFontSize().id).toBe('xl');
+    expect(document.documentElement.classList.contains('font-size-xl')).toBe(true);
   });
 });

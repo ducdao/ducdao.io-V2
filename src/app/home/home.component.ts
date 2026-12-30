@@ -27,7 +27,6 @@ import { LoadingIndicatorComponent } from '../loading-indicator/loading-indicato
 export class HomeComponent implements OnInit {
   readonly cards = signal<Cards | undefined>(undefined);
   readonly loading = signal(true);
-  readonly bioExpanded = signal(false);
   readonly captionOpen = signal(false);
 
   private readonly cardsService = inject(CardsService);
@@ -46,10 +45,6 @@ export class HomeComponent implements OnInit {
           this.loading.set(false);
         }
       });
-  }
-
-  toggleBio(): void {
-    this.bioExpanded.update((v) => !v);
   }
 
   toggleCaption(): void {

@@ -394,7 +394,7 @@
     height: 48px;
     min-width: 44px;
     padding: 4px 8px;
-    font-size: 0.6rem;
+    font-size: 10px;
     letter-spacing: 0.02em;
   }
 
@@ -462,6 +462,22 @@
 
 .design-toggle-btn:active {
   transform: translate3d(0, 0, 0);
+}
+
+.font-size-toggle-btn {
+  min-width: 40px;
+  padding: 0 9px;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  border-color: color-mix(in srgb, var(--mat-sys-outline-variant) 75%, transparent);
+  background-color: color-mix(in srgb, var(--mat-sys-surface-container-highest) 70%, transparent);
+  color: var(--mat-sys-on-surface);
+}
+
+.font-size-toggle-btn.is-custom {
+  border-color: color-mix(in srgb, var(--mat-sys-tertiary) 65%, transparent);
+  background-color: color-mix(in srgb, var(--mat-sys-tertiary-container) 88%, transparent);
+  color: var(--mat-sys-on-tertiary-container);
 }
 
 /* =========================================================================
@@ -547,6 +563,15 @@
   border-color: transparent;
   font-family: Roboto, sans-serif;
   transform: none !important;
+  margin-right: 6px;
+}
+
+:host-context(html.m2-theme) .font-size-toggle-btn {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+:host-context(html.m2-theme) .font-size-toggle-btn.is-custom {
+  background-color: #0288d1;
 }
 
 :host-context(html.m2-theme) .theme-toggle-btn {

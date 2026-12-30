@@ -39,6 +39,16 @@
     </button>
 
     <button
+      type="button"
+      class="design-toggle-btn font-size-toggle-btn"
+      [class.is-custom]="currentFontSize().id !== 'normal'"
+      [attr.aria-label]="'Font size: ' + currentFontSize().label + '. Click to change font size'"
+      [matTooltip]="'Font size: ' + currentFontSize().label"
+      (click)="cycleFontSize()">
+      {{ currentFontSize().shortLabel }}
+    </button>
+
+    <button
       matIconButton
       type="button"
       class="theme-toggle-btn"

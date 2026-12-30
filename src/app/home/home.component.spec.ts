@@ -48,7 +48,7 @@ describe('HomeComponent', () => {
     expect(buttons[0].getAttribute('rel')).toBe('noopener noreferrer');
   });
 
-  it('should toggle expandable bio and photo caption cleanly', async () => {
+  it('should render full bio without Read more clamp and toggle photo caption cleanly', async () => {
     await TestBed.configureTestingModule({
       imports: [HomeComponent],
       providers: [{ provide: CardsService, useValue: { getCards: () => of([mockCard]) } }]
@@ -58,10 +58,9 @@ describe('HomeComponent', () => {
     fixture.detectChanges();
     const cmp = fixture.componentInstance;
 
-    expect(cmp.bioExpanded()).toBe(false);
-    cmp.toggleBio();
-    fixture.detectChanges();
-    expect(cmp.bioExpanded()).toBe(true);
+    expect(fixture.nativeElement.querySelector('.bio-toggle-btn')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.bio-clamped')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.bio-text')?.textContent).toContain('Greetings, friend!');
 
     expect(cmp.captionOpen()).toBe(false);
     expect(fixture.nativeElement.querySelector('.home-caption-chip')).toBeNull();
